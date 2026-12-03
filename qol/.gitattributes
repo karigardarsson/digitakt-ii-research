@@ -1,0 +1,4 @@
+*.md text eol=lf
+Projects/** -text
+RELEASE-MANIFEST.json -text whitespace=cr-at-eol
+media/captures.json -text whitespace=cr-at-eol

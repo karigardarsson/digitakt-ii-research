@@ -1,3 +1,13 @@
+# Digitakt II QoL v1.0.0
+
+![Blue Digitakt II Windows builder with independent QoL and Sample Editing choices](qol/media/builder-selection.png)
+
+Eighteen opt-in controls for Digitakt II OS 1.17, including color previews, safe paste and saved-value indicators. The Windows builder accepts your official stock OS 1.17 file and builds **QoL only**, **Sample Editing only** or **both**. Both builder checkboxes start unchecked.
+
+**[Quick Start](qol/quick-start.md)** · **[QoL guide](qol/README.md)** · **[Downloads on GitHub Releases](https://github.com/karigardarsson/digitakt-ii-research/releases)**
+
+---
+
 # Digitakt II Sample Editing Pack
 
 Four tools for working with samples on Digitakt II:

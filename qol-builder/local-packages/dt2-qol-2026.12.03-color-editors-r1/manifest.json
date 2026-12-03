@@ -1,0 +1,26 @@
+{
+  "resources": {
+    "experiments/dt2-qol-pack/build.py": "38a135bcd3fc7635bcc33d98f45772cb1edf9059cb96aed6c3b8d07c76de1652",
+    "experiments/dt2-qol-pack/compile_runtime.sh": "62b4644b5ede338f5db92374f3da5a590776910f5ebfa1159b3c8afb12b6edf5",
+    "experiments/dt2-qol-pack/grid.py": "47ee81509fe1f8b87341aa085088da6589e88aab35f8788da16c647d58a3ac0d",
+    "experiments/dt2-qol-pack/runtime.ld": "87b0bea187634ec308f0cc978a891509d0df3e26c5070f08eb8d1cf6e3a415ec",
+    "experiments/dt2-qol-pack/runtime_clipboard.c": "3e08c4227c4b2fea561eb4f08fcec95d068492920df43e2cfac1fe52bda6ed96",
+    "experiments/dt2-qol-pack/runtime_colors.c": "e8018f8f8b4a26e1d67d11be6ee70b7a9dd49b90e765425c3399bda0d3f4c1c2",
+    "experiments/dt2-qol-pack/runtime_confirm.c": "0c756404bed2b934d349d6d782b15793bb9b0b23c2f9ecf4f5152d73fc6f53f0",
+    "experiments/dt2-qol-pack/runtime_hooks.S": "8ecc29c01cf9ea037324852b910fd8a0c97db25eb3dbe67c311ed9294b20a686",
+    "experiments/dt2-qol-pack/runtime_jump.c": "d6ea10489e1d1e6fdfa0c0349e18419f8628b121c58c66ba19f22244ca350989",
+    "experiments/dt2-qol-pack/runtime_marks.c": "98892bb6a4acb885570e8f5fe0d94bac6e7270a2108e3067b4136e1e88a902f4",
+    "experiments/dt2-qol-pack/runtime_menu.c": "19ea3cdd57d2b03ce1be12d9c797d67f00e7bd7275fca5bac963bf70b2007b2e",
+    "experiments/dt2-qol-pack/runtime_midi.c": "c47c1dab720ee04433456b094f80ccd6bca369d1be8dd5fad3b6a68939f67b0b",
+    "experiments/dt2-qol-pack/runtime_names.c": "19925259769354dbe4a2c9b656edc5bcdf8a6ddcce2f806f62a565aa2e73aa6c",
+    "experiments/dt2-qol-pack/runtime_palette.c": "89af6611073b6a7b3aa6fe91ccd7eff30e7bf772e8431ea12beb958db7a24cd4",
+    "experiments/dt2-qol-pack/runtime_saved.c": "a1f9484b9357023dd1b9f1eaf4cfaa30081a43a1ab8228ab42cdc4f333a72499",
+    "experiments/dt2-qol-pack/runtime_ui.h": "a79571e3d0460ac5de4f494bea58bf8ada70b4a45254b4963d727ef1012f47ae",
+    "local-packages/dt2-qol-2026.12.03-color-editors-r1/compiler.txt": "fa99dbea20022306c34151c0de9204a6c92258b6c938bc982d517c33d680b714",
+    "local-packages/dt2-qol-2026.12.03-color-editors-r1/runtime.bin": "7a30e11ffd012828acbb605e8f4c45ef439dc7376b20e26a9307e25c279c53fb",
+    "local-packages/dt2-qol-2026.12.03-color-editors-r1/runtime.size": "03f1ae83f23c9018d09e409e49178d6077e9623681c9164a47fbe48945996abc",
+    "local-packages/dt2-qol-2026.12.03-color-editors-r1/runtime.symbols": "9f07410ed32ccd6eb72255ddfb88d519143afbc945197d96a948a1aff31d011b"
+  },
+  "source_head": "bad9a6414ed38bf962fb58f368dfdfbba033cb57",
+  "version": "2026.12.03-color-editors-r1"
+}

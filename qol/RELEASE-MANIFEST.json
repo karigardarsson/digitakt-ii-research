@@ -1,0 +1,61 @@
+{
+  "release": "Digitakt II QoL v1.0.0",
+  "target": "Digitakt II OS 1.17, Windows x64 builder",
+  "builder_sha256": "d2dfc805b7f7d35c02c49f517d7d695f6bb9ce1f5083fc69a857465b7bbe174d",
+  "stock_sha256": "26c22f6652625ac2cfd47f7ee970d388ed8b6427dae3563c0a6a2f2d334350d5",
+  "firmware_outputs": {
+    "qol": {
+      "sha256": "be4b013519c6c43d4acb1a715929f045eb419684563fa15172c8592111042cc9",
+      "parent_sha256": "eb8cf9f6f1670b55d7c3edb89c801d443d49a03c365b6dc6aa9ecb0983ae6c2b",
+      "previous_amber_sha256": "005ffc230412448302420a80834afb3a5146ef761974e8d9ec59e5f8d602c9ed"
+    },
+    "qol-sample-editing": {
+      "sha256": "3e8b726e53799df2158c8fc1be43183d897ac5654f6fd6b6ead0e4f2908b047e",
+      "parent_sha256": "880d810f036bdc56a5aac0fb85d249366aa8678fbdd7435b1fd95a7ed4a1df06",
+      "previous_amber_sha256": "bea443c80e610352d69ab9b2d7f48555171ca4265e47f77188a9763821fade89"
+    },
+    "sample-editing": {
+      "sha256": "880d810f036bdc56a5aac0fb85d249366aa8678fbdd7435b1fd95a7ed4a1df06",
+      "scope": "Published standalone Sample Editing Pack from stock OS 1.17",
+      "hardware_report": "This exact firmware was accepted by the owner on 2026-11-05."
+    }
+  },
+  "private_startup_profiles": false,
+  "projects_and_sample": {
+    "CHOP ME LICENSE.txt": "4051ad032c6a4acd528e0216664d338f4de46d495a5a7620d411653980cf7792",
+    "DT2 QOL CHOP.dt2prj": "9f3b59030e7038a2a1e228c322808af33dff427aaf9cc2559c8b22bb2ae3d3c7",
+    "DT2 QOL PLAY.dt2prj": "ea65d64f6cf47849069bad4df6a5045d2d5a40c1a29781660d0777a989306fff",
+    "CHOP ME.wav": "9a3be2cde1e735149e36d3703a4a3546edcf38c3150aca4b685f4a1eae74f76d"
+  },
+  "base_git_head": "425175536c05a1cfa176da5a2bc03f85822bd909",
+  "modular_plus_base_git_head": "bad9a6414ed38bf962fb58f368dfdfbba033cb57",
+  "overlay_version": "2026.12.03-color-editors-r1",
+  "sealed_source_manifest_sha256": "7f57a2ea51af7cce44c6a7f6bddbf48395ffe39efaf7dbd7afe08b6302c6e717",
+  "verification": {
+    "hardware_at_packaging": "New TRK/PTN and OLED behavior awaits hardware checks on the two QoL editions. The exact Sample Editing-only firmware has existing owner hardware acceptance.",
+    "native_continuous_trk_and_ptn_preview_save_next": true,
+    "native_project_color_recall": true,
+    "uart8_b9_led_cache_match": true,
+    "native_oled_layout_choice_count_each_edition": 48,
+    "stock_chooser_callbacks": true,
+    "initial_enabled_mask": 0,
+    "contained_exe_audit": {
+      "exact_qol_manifest_resources": 20,
+      "entries": 989
+    }
+  },
+  "builder_packaging": {
+    "prior_amber_sha256": "6e38fecb891b6966f9d90c8f7cf81a51cf1a4136ed5ea841723663f790546a3c",
+    "ui": "Blue Digitakt II palette with independent QoL and Sample Editing choices",
+    "unchanged_sample_editing_payload": true,
+    "system_ucrt_and_api_set_dlls_bundled": 0,
+    "builder_preview_sha256": "3299e520a11f33e562e243d0e7fdc6ab9e0722182425d3d96034f4786d9340ef",
+    "qol_checked_at_launch": false,
+    "sample_editing_checked_at_launch": false
+  },
+  "sample_pack": {
+    "asset": "Digitakt-II-QoL-v1.0.0-Sample-Pack.zip",
+    "sha256": "a2ee40ecf5bdaeff32be6c1c87118781e4e27924bcec102544179cbf1c4977b4",
+    "chop_me_sha256": "9a3be2cde1e735149e36d3703a4a3546edcf38c3150aca4b685f4a1eae74f76d"
+  }
+}

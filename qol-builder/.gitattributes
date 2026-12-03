@@ -1,0 +1,7 @@
+# The runtime manifest checks the stored bytes, including line endings.
+* -text
+experiments/dt2-qol-pack/runtime_hooks.S whitespace=-blank-at-eof
+local-packages/dt2-qol-2026.12.03-color-editors-r1/compiler.txt whitespace=-blank-at-eof
+local-packages/dt2-qol-2026.12.03-color-editors-r1/runtime.size whitespace=-blank-at-eof
+modular_plus.py whitespace=cr-at-eol
+qoL_builder.py whitespace=cr-at-eol

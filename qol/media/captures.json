@@ -1,0 +1,38 @@
+{
+  "source": "Native 128x64 emulator OLED output, nearest-neighbor magnification",
+  "image_sha256": "3e8b726e53799df2158c8fc1be43183d897ac5654f6fd6b6ead0e4f2908b047e",
+  "assets": {
+    "track-color-preview.png": {
+      "capture": "T04 blue preview",
+      "sha256": "d491534dc0b939675ab80e6492f2e80bbb9f156c252b598ef17232d35b1ae77b"
+    },
+    "track-color-saved.png": {
+      "capture": "T04 after YES",
+      "sha256": "c26f52db5f70c7f9ffbb23c172d9bb612df8f86fa857a7acc17fa606fd795748"
+    },
+    "pattern-color-preview.png": {
+      "capture": "A04 blue preview",
+      "sha256": "712aeaf644fef1035948b6f8c4d1361f9947d33a677f0893ca9b5f7c9902d7d2"
+    },
+    "pattern-color-saved.png": {
+      "capture": "A04 after YES",
+      "sha256": "b96004a2db73400180a967c5d9efc791f1f69da6aef994c5b7ea9ecdfa2328ae"
+    },
+    "plock-color.png": {
+      "capture": "Set P-lock Color with MAGENTA selected",
+      "sha256": "a3d4e852791439b540be3a498dd7277c02fb149e23172eb733f8117ec9d848b9"
+    },
+    "piano-color.png": {
+      "capture": "Set Piano Color with MAGENTA selected",
+      "sha256": "50c1a32b9f96534cd9aa355670dfef30899bb939d98a018bd96d38b3c6dcc02c"
+    },
+    "piano-c-color.png": {
+      "capture": "Set Piano C Color with MAGENTA selected",
+      "sha256": "db663437d3826ba59448a48541ed94b5c5599e49b2475f2719dd798526560fdb"
+    },
+    "oled-review.png": {
+      "capture": "Six OLED frames at 3x native resolution",
+      "sha256": "22a166d5be1ffbfc1d7456fe85392978ae851b949c978633aba189621916fb8f"
+    }
+  }
+}

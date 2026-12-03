@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+export LC_ALL=C
+source_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+output="${1:?Pass a new output directory}"
+cross="${DT2_QOL_CROSS:-m68k-elf-}"
+mkdir -- "$output"
+flags=(-mcpu=54418 -Os -ffreestanding -fno-builtin -fno-stack-protector -fno-unwind-tables)
+"${cross}gcc" "${flags[@]}" -Wall -Wextra -Werror -c "$source_dir/runtime_menu.c" -o "$output/menu.o"
+"${cross}gcc" "${flags[@]}" -Wall -Wextra -Werror -c "$source_dir/runtime_midi.c" -o "$output/midi.o"
+"${cross}gcc" "${flags[@]}" -Wall -Wextra -Werror -c "$source_dir/runtime_confirm.c" -o "$output/confirm.o"
+"${cross}gcc" "${flags[@]}" -Wall -Wextra -Werror -c "$source_dir/runtime_clipboard.c" -o "$output/clipboard.o"
+"${cross}gcc" "${flags[@]}" -Wall -Wextra -Werror -c "$source_dir/runtime_marks.c" -o "$output/marks.o"
+"${cross}gcc" "${flags[@]}" -Wall -Wextra -Werror -c "$source_dir/runtime_colors.c" -o "$output/colors.o"
+"${cross}gcc" "${flags[@]}" -Wall -Wextra -Werror -c "$source_dir/runtime_names.c" -o "$output/names.o"
+"${cross}gcc" "${flags[@]}" -Wall -Wextra -Werror -c "$source_dir/runtime_saved.c" -o "$output/saved.o"
+"${cross}gcc" "${flags[@]}" -Wall -Wextra -Werror -c "$source_dir/runtime_jump.c" -o "$output/jump.o"
+"${cross}gcc" "${flags[@]}" -Wall -Wextra -Werror -c "$source_dir/runtime_palette.c" -o "$output/palette.o"
+"${cross}gcc" "${flags[@]}" -c "$source_dir/runtime_hooks.S" -o "$output/hooks.o"
+"${cross}ld" -T "$source_dir/runtime.ld" -o "$output/runtime.elf" "$output/hooks.o" "$output/menu.o" "$output/midi.o" "$output/confirm.o" "$output/clipboard.o" "$output/marks.o" "$output/colors.o" "$output/names.o" "$output/saved.o" "$output/jump.o" "$output/palette.o"
+"${cross}objcopy" -O binary -j .text -j .rodata -j .data "$output/runtime.elf" "$output/runtime.bin"
+"${cross}nm" -n "$output/runtime.elf" > "$output/runtime.symbols"
+"${cross}objdump" -d "$output/runtime.elf" > "$output/runtime.asm"
+"${cross}size" -A "$output/runtime.elf" | sed '1s|^.*runtime\.elf|runtime.elf|' > "$output/runtime.size"
+"${cross}gcc" --version > "$output/compiler.txt"
+test -z "$("${cross}nm" -u "$output/runtime.elf")"
