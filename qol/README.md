@@ -8,7 +8,7 @@ See which trigs have locks, see where a paste will land, and check what changed 
 
 The switches start off on a first installation. The Digitakt II remembers each choice after you change it.
 
-**[Quick Start](quick-start.md)** · **[Windows builder ZIP on GitHub Releases](https://github.com/karigardarsson/digitakt-ii-research/releases)** · **[How To](how-to.md)**
+**[START HERE](<START HERE.md>)** · **[Quick Start](quick-start.md)** · **[Windows builder ZIP on GitHub Releases](https://github.com/karigardarsson/digitakt-ii-research/releases)** · **[How To](how-to.md)**
 
 | Builder selection | What the builder makes | First PLAY |
 | --- | --- | --- |
