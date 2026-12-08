@@ -5,6 +5,7 @@ import argparse
 import os
 from pathlib import Path
 import queue
+import subprocess
 import sys
 import threading
 import tkinter as tk
@@ -224,8 +225,11 @@ class Application:
     def open_output(self):
         if self.last_output is not None:
             try:
-                os.startfile(self.last_output.parent)
-            except OSError as error:
+                if sys.platform == "darwin":
+                    subprocess.run(["/usr/bin/open", str(self.last_output.parent)], check=True)
+                else:
+                    os.startfile(self.last_output.parent)
+            except (OSError, subprocess.CalledProcessError) as error:
                 messagebox.showerror("Open Output Folder", str(error), parent=self.root)
 
     def close(self):
@@ -236,6 +240,17 @@ class Application:
 
 
 def main():
+    if sys.platform == "darwin" and sys.argv[1:] == ["--macos-smoke"]:
+        root = tk.Tk()
+        try:
+            app = Application(root)
+            root.update()
+            if app.selected_edition() is not None:
+                raise RuntimeError("The builder options should start unchecked.")
+            sample.checked_resources()
+        finally:
+            root.destroy()
+        return 0
     if len(sys.argv) == 1:
         root = tk.Tk()
         Application(root)

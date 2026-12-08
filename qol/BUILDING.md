@@ -24,3 +24,15 @@ The QoL ColdFire source and linker script are under `experiments/dt2-qol-pack` i
 The repository's `sample-editing/source/builder-source` has the Sample Editing sources, link objects and MIT container encoder. In the ZIP this directory is under `Source`. Its `relink_modules.py` reconstructs the seven published ColdFire payloads. The stock DSP supplied by the user is composed with the pinned CFADE assets at build time.
 
 [Quick Start](quick-start.md) · [Licences and asset origins](PROVENANCE.md)
+
+## macOS app
+
+Run from the repository root on macOS 15 or newer with Xcode Command Line Tools and native Python 3.12 with Tk. Use Apple Silicon Python for an arm64 build and Intel Python for an x86_64 build.
+
+```sh
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r sample-editing/source/builder-source/requirements-build.txt
+.venv/bin/python qol-builder/build_macos.py --stock "/path/to/Digitakt_II_OS1.17.syx" --output dist/qol-mac
+```
+
+The script builds the native container tool, packages the shared QoL builder, and checks that all three editions produce the released firmware hashes before copying **DT2 QoL Builder.app** to the output folder. The stock input and temporary test firmware stay outside the app. Open the resulting app on that Mac and check the two unchecked options and the output folder button before sharing it. The app is not notarized. Preserve the corresponding source and the bundled licence and notice files when distributing it.
