@@ -29,11 +29,11 @@ def sha(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True, help="New output directory")
-    parser.add_argument("--stock", type=Path, required=True, help="Your official DT2 OS 1.17 .syx")
+    parser.add_argument("--stock", type=Path, help="Your official DT2 OS 1.17 .syx for exact-output testing")
     args = parser.parse_args()
     if sys.platform != "darwin" or platform.machine() not in ("arm64", "x86_64"):
         parser.error("Run on macOS with a native Apple Silicon or Intel Python.")
-    stock = args.stock.resolve(strict=True)
+    stock = args.stock.resolve(strict=True) if args.stock else None
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=False)
 
@@ -68,7 +68,15 @@ def main():
         app = dist / (NAME + ".app")
         executable = app / "Contents/MacOS" / NAME
         subprocess.run([str(executable), "--macos-smoke"], check=True)
-        for edition, expected in EXPECTED.items():
+        invalid = work / "wrong-stock.syx"
+        invalid.write_bytes(b"invalid test input")
+        refused = work / "must-not-exist.syx"
+        result = subprocess.run([str(executable), "--build", str(invalid), "--output", str(refused)],
+                                check=False)
+        if result.returncode != 1 or refused.exists() or refused.with_suffix(".json").exists():
+            raise RuntimeError("The packaged builder did not safely reject invalid stock firmware.")
+        print("Mac GUI, bundled resources and invalid-input rejection passed.", flush=True)
+        for edition, expected in EXPECTED.items() if stock else ():
             firmware = work / (edition + ".syx")
             subprocess.run([str(executable), "--build", str(stock), "--output", str(firmware),
                             "--edition", edition], check=True)
@@ -76,6 +84,12 @@ def main():
                 raise RuntimeError(f"{edition} differs from the released Windows firmware.")
             print(f"{edition}: matches released SHA-256 {expected}", flush=True)
         subprocess.run(["/usr/bin/ditto", str(app), str(out / app.name)], check=True)
+        (out / "VALIDATION.txt").write_text(
+            "Mac GUI, bundled resources and invalid-input rejection passed.\n"
+            + ("All three firmware hashes match the Windows release.\n" if stock
+               else "Exact-output test skipped: official stock download unavailable.\n"),
+            encoding="utf-8",
+        )
 
 
 if __name__ == "__main__":

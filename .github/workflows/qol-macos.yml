@@ -39,14 +39,27 @@ jobs:
           from pathlib import Path
           sys.path.insert(0, "sample-editing/macos")
           from build_macos import official_stock
-          official_stock("https://www.elektron.se/media/2026/10/Digitakt_II_OS1.17_dist.zip",
-                         Path(os.environ["RUNNER_TEMP"]))
+          from urllib.error import HTTPError
+          out = Path(os.environ["RUNNER_TEMP"])
+          for prefix in ("media", "wp-content/uploads"):
+              try:
+                  official_stock(f"https://www.elektron.se/{prefix}/2026/10/Digitakt_II_OS1.17_dist.zip", out)
+                  break
+              except HTTPError as error:
+                  if error.code not in (403, 404):
+                      raise
+                  print(f"Official download at {prefix} returned HTTP {error.code}.")
           PY
-          python qol-builder/build_macos.py --stock "$RUNNER_TEMP/private-stock-input.syx" --output "$RUNNER_TEMP/qol-app"
+          stock_args=()
+          if [[ -f "$RUNNER_TEMP/private-stock-input.syx" ]]; then
+            stock_args=(--stock "$RUNNER_TEMP/private-stock-input.syx")
+          fi
+          python qol-builder/build_macos.py "${stock_args[@]}" --output "$RUNNER_TEMP/qol-app"
       - name: Zip the verified app
         run: |
           mkdir "$RUNNER_TEMP/qol-download"
           ditto -c -k --sequesterRsrc --keepParent "$RUNNER_TEMP/qol-app/DT2 QoL Builder.app" "$RUNNER_TEMP/qol-download/DT2-QoL-macOS-${{ matrix.arch }}.zip"
+          cp "$RUNNER_TEMP/qol-app/VALIDATION.txt" "$RUNNER_TEMP/qol-download/"
           cd "$RUNNER_TEMP/qol-download"
           shasum -a 256 ./*.zip > SHA256SUMS.txt
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
