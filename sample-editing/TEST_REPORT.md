@@ -1,4 +1,4 @@
-# Final Windows release package — 2026-11-05
+# Final Windows release package - 2026-11-05
 
 Kári confirms that H now feels good and hardware testing passes. This explicit
 acceptance applies to the existing firmware:

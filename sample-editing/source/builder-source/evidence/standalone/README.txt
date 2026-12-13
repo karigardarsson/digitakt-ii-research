@@ -1,4 +1,4 @@
-DIGITAKT II OS 1.17 — STANDALONE SAMPLE EDITING
+DIGITAKT II OS 1.17 - STANDALONE SAMPLE EDITING
 Private hardware-test candidate, 2026-11-03. Not a published release.
 
 ONE CANDIDATE
@@ -64,7 +64,7 @@ region; longer regions can still save fully. Region minimum144frames/3ms.
 No detector promises perfect musical cuts; inspect/audition and refine them.
 No physical realtime, listening, ADC or full-device stability claim is made.
 
-HARDWARE ACCEPTANCE — USE A DISPOSABLE STOCK-COMPATIBLE PROJECT
+HARDWARE ACCEPTANCE - USE A DISPOSABLE STOCK-COMPATIBLE PROJECT
 1. Boot; load/change samples normally and use stock TRIM/save. Check
    System > Credits/About opens, pages and returns normally.
 2. Try C zoom/pan/reset on ordinary sample machines and G on SLICE at1x/2x/

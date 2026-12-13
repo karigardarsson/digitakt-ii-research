@@ -1,13 +1,39 @@
-# Sample Editing Pack — Windows package
+# Sample Editing Pack
 
-Universal Zoom, SmartSlice, SampleLAB and CFADE for **Digitakt II, OS 1.17**.
+*Digitakt II · OS 1.17 · Windows and macOS*
+
+[Windows](#windows) · [Mac](macos/README.md) · [All controls](docs/HOW_TO.md)
+
+## Separate hits or one break?
+
+[SampleLAB](samplelab.md) lets me take a recording apart. I can save just the snare to the **+Drive**, or add it to the **sample pool** so I can use it on a track straight away. I get the same choice for the whole kit.
+
+<img src="media/reddit/02-samplelab-smartchop-edit.gif" width="384" alt="SampleLAB finding hits and trimming a region">
+
+[SmartSlice](smartslice.md) keeps the recording in one piece. It adds **SMART** to the SLICE machine’s own **CREATE SLICE GRID** menu.
+
+<img src="media/rockfill.png" width="320" alt="RockFill with 11 uneven slices in the Digitakt II slice editor">
+
+*Two seconds of drums, 11 slices. Emulator capture with the waveform supplied from the recording.*
+
+## A closer look
+
+[Universal Zoom](zoom.md) goes from the full waveform to **64×**. I can zoom right in on the start of a hit, pan along it and get the whole thing back with one long press.
+
+<img src="media/reddit/03-universal-zoom.gif" width="384" alt="Zooming into a waveform">
+
+[CFADE](cfade.md) smooths the join when a slice loops back to the start. It’s on **C** on the SLICE page, so zoom moves to **G** there.
+
+<img src="docs/images/6x/cfade-02-value-30.png" width="320" alt="CFADE set to 30 on the SLICE page">
+
+## Windows
 
 **[Download the Windows package](https://github.com/karigardarsson/digitakt-ii-research/raw/refs/heads/main/sample-editing/downloads/DT2-Sample-Editing-Pack-Windows-x64.zip)** · **[HOW-TO and demonstrations](docs/HOW_TO.md)**
 
 For macOS, see the **[Apple Silicon and Intel packages](macos/README.md)**.
 The Apple Silicon builder produced the expected SHA-256 in a community test with stock OS 1.17.
 
-## Create the firmware file
+### Create the firmware file
 
 1. Extract the ZIP to a writable folder on Windows x64.
 2. Open **DT2-Sample-Editing-Builder.exe**.
@@ -48,3 +74,6 @@ Modified work by **Kári / karigardarsson**, derived from
 Keep the [LICENSE](LICENSE), [NOTICE](NOTICE) and [third-party notices](THIRD_PARTY_NOTICES.txt).
 The repository's root MIT license does not replace this pack's license terms.
 This unofficial modification is not affiliated with Elektron.
+
+
+[Back to Digitakt II](../README.md)

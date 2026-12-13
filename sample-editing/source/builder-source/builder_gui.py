@@ -22,7 +22,7 @@ def explanatory_text():
 class Application:
     def __init__(self,root):
         self.root=root
-        root.title('Digitakt II — Sample Editing Pack Builder')
+        root.title('Digitakt II - Sample Editing Pack Builder')
         root.geometry('760x560'); root.minsize(720,520)
         self.stock=tk.StringVar();self.output=tk.StringVar();self.events=queue.Queue();self.busy=False
         box=ttk.Frame(root,padding=20);box.pack(fill='both',expand=True)

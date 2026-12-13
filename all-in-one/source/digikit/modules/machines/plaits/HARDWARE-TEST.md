@@ -468,7 +468,7 @@ H3i (`out/patch/plaits-15models-names-splash-48k-1.17.syx`, `eb38ae98…`) is H3
   `firmware/Digitakt_II_OS1.17.syx` with Transfer's legacy mode over MIDI DIN), go back to H3h
   (`plaits-14models-names-splash-48k-1.17.syx`, `c1ce2515…`) and report which step failed.
 
-## H-opt1: RINGS on its SIMD kernel (only after H3h passed) — FAILED on the unit 2026-10-20 (DSP hang on the first RINGS block; root cause confirmed by probe-samedag-store: a DAG register stored through its own DAG)
+## H-opt1: RINGS on its SIMD kernel (only after H3h passed) - FAILED on the unit 2026-10-20 (DSP hang on the first RINGS block; root cause confirmed by probe-samedag-store: a DAG register stored through its own DAG)
 
 H-opt1 (`out/patch/plaits-14models-names-splash-48k-1.17-rings-opt.syx`, `ceb8dec7…`) is H3h with RINGS' resonator bank
 (`lib/resonator_svf4.s`, OPTIMIZING.md) running as a hand-written SIMD kernel: the first image whose PLAITS code
@@ -503,7 +503,7 @@ through DAG1 once (`DM(I4, M6) = M4`, H-opt1's push form, illegal per the PRM), 
    means the access itself hangs the DSP.
 2. Recover as below if it hangs. Report which image, and which of the four outcomes.
 
-## H-opt2: RINGS kernel without SIMD-mode transfers (only after H3h passed) — PASSED on the unit 2026-10-20 (3 RINGS tracks play concurrently)
+## H-opt2: RINGS kernel without SIMD-mode transfers (only after H3h passed) - PASSED on the unit 2026-10-20 (3 RINGS tracks play concurrently)
 
 H-opt2 (`out/patch/plaits-14models-names-splash-48k-1.17-rings-sm.syx`, `0adcca17…`) is H3h with
 `lib/resonator_svf4_sm.s`. SIMD is used for compute only, and every load and store runs in SISD, as stock does with L2

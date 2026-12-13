@@ -910,8 +910,8 @@
     },
     "source/experiments/twinshot_fusion_v2/USER-GUIDE.md": {
       "original_sha256": "4c9c587441285996927f47fec8c3306efe3fccdd4de2e714225611b26c91e02d",
-      "published_sha256": "4c9c587441285996927f47fec8c3306efe3fccdd4de2e714225611b26c91e02d",
-      "normalization": "byte-identical"
+      "published_sha256": "8aedecc456df5368eadde9180abb28be75d0cd75cd17d0b4ca0862a2333cfa5d",
+      "normalization": "em dash replaced with ASCII hyphen"
     },
     "source/experiments/twinshot_fusion_v2/voice_proof.py": {
       "original_sha256": "be74df90a25767315716846daf1062db1e1a8c3e5014c2734e4629dd6c8b1700",
@@ -1080,8 +1080,8 @@
     },
     "source/digikit/modules/machines/plaits/HARDWARE-TEST.md": {
       "original_sha256": "930c6ebfa507f7afeafc3972e75e8042e93863b1ddc217ce7308ec6950198932",
-      "published_sha256": "930c6ebfa507f7afeafc3972e75e8042e93863b1ddc217ce7308ec6950198932",
-      "normalization": "byte-identical"
+      "published_sha256": "086ada390f6f11bd95c384096c028e33cad9099afa3a8ca790b834226a4d29ef",
+      "normalization": "em dash replaced with ASCII hyphen"
     },
     "source/digikit/modules/machines/plaits/module.toml": {
       "original_sha256": "b63176b002e4205be9d33b128e9f9df34597e094e243a50ca682c102180bc611",

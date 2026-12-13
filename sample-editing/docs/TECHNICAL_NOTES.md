@@ -1,4 +1,4 @@
-# Sample Editing Pack — technical reference
+# Sample Editing Pack - technical reference
 
 For day-to-day use, see the [HOW-TO](HOW_TO.md) or [Windows package instructions](../README.md).
 This page keeps release identities and engineering context separate from those guides.

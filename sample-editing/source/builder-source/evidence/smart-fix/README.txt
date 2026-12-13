@@ -1,4 +1,4 @@
-DIGITAKT II SAMPLE EDITING — SMARTSLICE EXCEPTION FIX — 2026-11-03
+DIGITAKT II SAMPLE EDITING - SMARTSLICE EXCEPTION FIX - 2026-11-03
 
 ONE HARDWARE-TEST CANDIDATE
 HARDWARE_TEST/DT2_OS117_SAMPLE_EDITING_SMART_FIX.syx
@@ -52,7 +52,7 @@ or physical exception-frame reproduction is not claimed.
 New firmware remains HARDWARE UNTESTED. No listening, ADC, electrical bus or
 silicon deadline claim is made. See REPORT.txt and MANIFEST.json for bindings.
 
-SHORT HARDWARE PROCEDURE — USE A DISPOSABLE PROJECT
+SHORT HARDWARE PROCEDURE - USE A DISPOSABLE PROJECT
 1. On native SLICE, use sparse or silent material. Request SMART. After a
    GRID KEPT message, turn an encoder immediately while the popup is visible;
    dismiss it, reopen the grid selector and request LENGTH64.

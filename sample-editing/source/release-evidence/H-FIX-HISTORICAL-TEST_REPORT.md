@@ -1,4 +1,4 @@
-# Final builder UI and shared H rotation correction — 2026-11-05
+# Final builder UI and shared H rotation correction - 2026-11-05
 
 Candidate: `880d810f036bdc56a5aac0fb85d249366aa8678fbdd7435b1fd95a7ed4a1df06`.
 Offline validated; final hardware acceptance remains required. No flash/publish.

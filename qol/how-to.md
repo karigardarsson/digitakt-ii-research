@@ -1,5 +1,7 @@
 # How To
 
+[QoL and demo projects](README.md) · [Set track and pattern colors](colors.md)
+
 Open **Settings → Personalize → QoL Options**. Move with the arrows, press **YES** to toggle an option or choose a value, and press **NO** to go back. On first installation all 18 switches are off. The device saves both ON and OFF choices, plus Piano, Piano C and P-lock colors. Wait for **SAVING SETTINGS** to clear before switching off. Track and pattern colors follow each saved Project. Track labels apply to the current power session.
 
 ## Lights and marks
@@ -26,11 +28,11 @@ Releasing **TRK** or **PTN** restores the normal pad lights and keeps the color 
 
 | Track T04 before YES | Track T04 after YES |
 | --- | --- |
-| ![T04 showing BLUE above the save footer before confirmation](media/track-color-preview.png) | ![T04 showing SAVED BLUE](media/track-color-saved.png) |
+| <img src="media/track-color-preview.png" width="384" alt="T04 showing BLUE above the save footer before confirmation"> | <img src="media/track-color-saved.png" width="384" alt="T04 showing SAVED BLUE"> |
 
 | Pattern A04 before YES | Pattern A04 after YES |
 | --- | --- |
-| ![Pattern A04 with BLUE selected for preview](media/pattern-color-preview.png) | ![Pattern A04 showing SAVING COLORS after YES](media/pattern-color-saved.png) |
+| <img src="media/pattern-color-preview.png" width="384" alt="Pattern A04 with BLUE selected for preview"> | <img src="media/pattern-color-saved.png" width="384" alt="Pattern A04 showing SAVING COLORS after YES"> |
 
 *OLED captures from the final combined build in the emulator.*
 

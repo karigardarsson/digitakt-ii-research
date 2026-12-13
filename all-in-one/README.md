@@ -1,4 +1,6 @@
-# Current All-in-One source checkpoint — DT2 OS 1.17
+# Current All-in-One source checkpoint - DT2 OS 1.17
+
+Looking for the instruments? [Plaits and DX7](../docs/plaits.md) · [Musical WAVE](../docs/musical-wave.md) · [Released beta and known issues](../docs/ALL_IN_ONE_v0.3.0.md)
 
 **Source publication, not a new release or hardware-PASS claim.** The existing
 v0.3.0 Windows downloads and release assets are unchanged.

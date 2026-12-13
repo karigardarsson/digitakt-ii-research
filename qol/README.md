@@ -1,10 +1,24 @@
-# Digitakt II QoL
+# Digitakt II QoL v1.0.0
 
-![Digitakt II Track Color editor on T04 with SAVED BLUE](media/track-color-saved.png)
+[Digitakt II](../README.md) · [Quick Start](quick-start.md) · [All 18 options](how-to.md) · [Colors](colors.md) · [Reddit discussion](https://www.reddit.com/r/Elektron/comments/1yc2b2b/)
 
-*OLED capture from the final QoL + Sample Editing build in the emulator.*
+## What am I about to paste over?
 
-See which trigs have locks, see where a paste will land, and check what changed from the saved Project without leaving the Digitakt II. Each of the 18 options has its own switch under **Settings → Personalize → QoL Options**.
+I copy A01, switch to A02 and press **FUNC + STOP**. With **Safe Paste** on, the Digitakt shows **PASTE TO A02?** and **FROM A01**. I can press NO and leave A02 alone.
+
+On **A02 COPY AND COMPARE** in the demo project, change **STRT** on track 1. Open **Settings → Personalize → QoL Options → Compare STRT Base** and press YES to see the saved and current One Shot start values side by side.
+
+## Which trigs have locks?
+
+I can give locked trigs their own color. I can also set the color of the C notes on the keyboard and give tracks and patterns their own colors per project.
+
+<img src="media/plock-color.png" width="320" alt="Setting the color of locked trigs"> <img src="media/piano-c-color.png" width="320" alt="Choosing the color for C notes">
+
+*Emulator captures.* [Preview colors before saving](colors.md)
+
+## Pick a demo project
+
+<img src="media/builder-selection.png" width="460" alt="Windows builder with separate checkboxes for QoL and Sample Editing">
 
 The switches start off on a first installation. The Digitakt II remembers each choice after you change it.
 
@@ -22,7 +36,7 @@ The offline Windows x64 builder takes your own official Digitakt II OS 1.17 .syx
 
 **Save the Project to a +Drive slot first.** In QoL Options open **Set Track Color** or **Set Pattern Color**. Hold **TRK** or **PTN**, press a TRIG, and use **UP/DOWN** to preview. Press **YES** for **SAVED**, then choose the next TRIG in the same editor.
 
-![Digitakt II Pattern Color editor on A04 showing SAVING COLORS after YES](media/pattern-color-saved.png)
+<img src="media/pattern-color-saved.png" width="320" alt="Saving a pattern color">
 
 [Preview and save side by side](how-to.md#preview-and-confirm) · [Capture provenance](media/captures.json)
 

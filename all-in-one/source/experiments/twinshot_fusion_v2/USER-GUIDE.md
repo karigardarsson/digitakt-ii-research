@@ -1,4 +1,4 @@
-# Sample Fusion V2 — Repair4 hardware-evaluation guide
+# Sample Fusion V2 - Repair4 hardware-evaluation guide
 
 Use the existing **FUS2 / Sample Fusion 2**, machine type14. Repair4 fixes it;
 it does not add another machine or repackage the unchanged original TWIN. Original

@@ -7,20 +7,20 @@ integration are AGPL-3.0-or-later with the additional terms in the unchanged
 [NOTICE](NOTICE). This is a modified, derived work, not original DigiKit or an
 Elektron product. No endorsement or right to Elektron firmware is implied.
 
-- **Tyler Neely / spacejam** — optimized Plaits port, native wrapper, DX7 banks
+- **Tyler Neely / spacejam** - optimized Plaits port, native wrapper, DX7 banks
   and patch-name implementation; pinned source revision is recorded in README.
-- **Emilie Gillet / Mutable Instruments** — original Plaits/stmlib code and
+- **Emilie Gillet / Mutable Instruments** - original Plaits/stmlib code and
   tables, MIT; original per-file notices and [Plaits MIT license](licenses/Plaits-MIT.txt)
   remain intact. Marbles is a conceptual inspiration for Déjà Vu, not copied
   Marbles code. The upstream speech-table/TI-ROM and curated-DX7-bank provenance
   disclosures remain in the base source archive; this publication does not
   independently authenticate or extend rights in those materials.
-- **Bezronczek / Syntakt Firmware Workbench** — MIT behavioral reference for
+- **Bezronczek / Syntakt Firmware Workbench** - MIT behavioral reference for
   Déjà Vu; DT2 uses its own native implementation, not Syntakt firmware.
-- **Kári** — Musical WAVE, Zoom/Pan, custom graphics, SY FANG and All-in-One
+- **Kári** - Musical WAVE, Zoom/Pan, custom graphics, SY FANG and All-in-One
   integration. Original author/source notices are preserved; the older MIT
   material is not silently relicensed by adding this subtree.
-- **mischa85 / elektron-firmware-tool** — MIT container/repacking dependency,
+- **mischa85 / elektron-firmware-tool** - MIT container/repacking dependency,
   pin `a5bce9a6af644386d900924082993a805e812874`. Complete source and license
   are retained in the existing base corresponding-source archive and repository
   Windows-builder vendor directory.

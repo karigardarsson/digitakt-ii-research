@@ -14,6 +14,6 @@ Keep a known-good official Digitakt II stock `.syx`, a physical MIDI interface, 
 
 USB MIDI cannot be used for this startup-menu route. It requires physical MIDI DIN.
 
-Official reference: [Elektron — update via SysEx transfer](https://support.elektron.se/support/solutions/articles/43000662701-how-to-update-your-device-via-sysex-transfer).
+Official reference: [Elektron - update via SysEx transfer](https://support.elektron.se/support/solutions/articles/43000662701-how-to-update-your-device-via-sysex-transfer).
 
 Recovery is not guaranteed if the startup menu or bootloader cannot run, power is lost during a critical write, or storage or hardware is damaged.

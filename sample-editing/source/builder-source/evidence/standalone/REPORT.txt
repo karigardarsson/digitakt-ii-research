@@ -1,4 +1,4 @@
-STANDALONE SAMPLE EDITING — ENGINEERING REPORT — 2026-11-03
+STANDALONE SAMPLE EDITING - ENGINEERING REPORT - 2026-11-03
 
 RESULT
 One stock-based OS1.17 hardware-test composition contains all three requested

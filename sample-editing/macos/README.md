@@ -1,16 +1,16 @@
-# Sample Editing Pack — macOS builder
+# Sample Editing Pack for Mac
 
-This builds a native, standalone app for Apple Silicon or Intel using the existing
-Python/Tk GUI, custom patch assets and bundled MIT firmware-container tool source.
-Windows downloads are unchanged.
+[See the four tools](../README.md) · [Editing guide](../docs/HOW_TO.md)
+
+Choose the download for your Mac. Both versions build SampleLAB, SmartSlice, Universal Zoom and CFADE from your own official Digitakt II OS 1.17 file.
 
 ## Download
 
 A community tester ran the Apple Silicon builder with stock OS 1.17 and got
 the same SHA-256 as the Sample Editing Pack I tested on Digitakt II.
 
-- **[Apple Silicon / M-series Mac](../downloads/DT2-Sample-Editing-Pack-macOS-arm64.zip?raw=1)** — native arm64, tested on macOS 15.8.2.
-- **[Intel Mac](../downloads/DT2-Sample-Editing-Pack-macOS-x86_64.zip?raw=1)** — native x86_64, tested on macOS 15.7.9.
+- **[Apple Silicon / M-series Mac](../downloads/DT2-Sample-Editing-Pack-macOS-arm64.zip?raw=1)** - native arm64, tested on macOS 15.8.2.
+- **[Intel Mac](../downloads/DT2-Sample-Editing-Pack-macOS-x86_64.zip?raw=1)** - native x86_64, tested on macOS 15.7.9.
 - [Checksums](../downloads/SHA256SUMS.txt) · [Build/validation records](releases/) · [Successful CI run](https://github.com/karigardarsson/digitakt-ii-research/actions/runs/42189170278)
 
 Both require **macOS 15 or later** and include Python/Tk; no Python installation

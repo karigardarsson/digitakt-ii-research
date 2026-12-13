@@ -1,4 +1,4 @@
-# Digitakt II Déjà Vu v0.1.1 Beta — OS 1.17 Support
+# Digitakt II Déjà Vu v0.1.1 Beta - OS 1.17 Support
 
 This release adds a separate, strictly hash-gated OS 1.17 profile to the standalone Windows builder while keeping the OS 1.16 path and exact output unchanged.
 

@@ -1,78 +1,59 @@
-# Digitakt II QoL v1.0.0
+# Digitakt II
 
-![Blue Digitakt II Windows builder with independent QoL and Sample Editing choices](qol/media/builder-selection.png)
+[Sample Editing Pack](sample-editing/README.md) · [QoL](qol/README.md) · [All-in-One](docs/ALL_IN_ONE_v0.3.0.md) · [Downloads](#choose-a-builder)
 
-Eighteen opt-in controls for Digitakt II OS 1.17, including color previews, safe paste and saved-value indicators. The Windows builder accepts your official stock OS 1.17 file and builds **QoL only**, **Sample Editing only** or **both**. Both builder checkboxes start unchecked.
+## [Sample Editing Pack](sample-editing/README.md)
 
-**[Quick Start](qol/quick-start.md)** · **[QoL guide](qol/README.md)** · **[Downloads on GitHub Releases](https://github.com/karigardarsson/digitakt-ii-research/releases)**
+A two-second drum fill, sliced on the Digitakt. **SmartSlice** found 11 hits. Turn the slice count down past 2 to get to **SMART**.
 
----
+<img src="sample-editing/docs/images/6x/smartslice-03-smart.png" width="288" alt="SMART in Create Slice Grid"> <img src="sample-editing/media/rockfill.png" width="288" alt="RockFill with 11 uneven slices in the Digitakt II slice editor">
 
-# Digitakt II Sample Editing Pack
+*SMART in the menu and the result in EDIT SLICE POINTS. Emulator captures with the waveform supplied from the recording.*
 
-Four tools for working with samples on Digitakt II:
+For separate samples, I use **SampleLAB**. I can trim a single snare or save the whole kit to the **+Drive** or the project’s **sample pool**.
 
-- **Universal Zoom** — zoom in up to 64×, pan across the waveform and reset the view.
-- **SmartSlice** — find slice points automatically in the SLICE machine.
-- **SampleLAB** — load or record a sample, chop, trim, audition and save edited copies.
-- **CFADE** — blend the loop wrap in SLICE playback for smoother loops.
+<img src="sample-editing/media/reddit/02-samplelab-smartchop-edit.gif" width="320" alt="Trimming one hit in SampleLAB">
 
-**[Download the Windows builder](sample-editing/downloads/DT2-Sample-Editing-Pack-Windows-x64.zip?raw=1)** · **[Mac builders: Apple Silicon / Intel](sample-editing/macos/README.md)** · **[Read the HOW-TO](sample-editing/docs/HOW_TO.md)**
+**Universal Zoom** goes up to 64×. Hold the zoom knob to get the whole waveform back. **CFADE** smooths out the join when a slice loops.
 
-For **Digitakt II with official stock OS 1.17**. The builder runs on Windows x64
-(tested on Windows 11). You supply your own stock firmware file; no Elektron
-firmware is included. The application is unsigned, so Windows may display a
-publisher warning.
+[SampleLAB](sample-editing/samplelab.md) · [SmartSlice](sample-editing/smartslice.md) · [Universal Zoom](sample-editing/zoom.md) · [CFADE](sample-editing/cfade.md)
 
-Native builders are available for **macOS 15+**. See the [Mac download and installation guide](sample-editing/macos/README.md).
+## [QoL v1.0.0](qol/README.md)
 
-I've tested the pack on my own Digitakt II, and a community tester has also verified that the Apple Silicon builder produces the exact same firmware.
+Which trigs have parameter locks? What was STRT set to when I saved the project? And what am I about to paste over?
 
-[Reddit discussion — feedback, questions and user experiences](https://www.reddit.com/r/Elektron/comments/1xor9mi/digitakt_ii_sample_editing_pack_os_117/)
+I can check all three on the Digitakt. There are 18 options under **Settings → Personalize → QoL Options**. Turn on the ones you want.
 
-## Download and install
+<img src="qol/media/plock-color.png" width="320" alt="Parameter lock color editor"> <img src="qol/media/track-color-saved.png" width="320" alt="Track 4 saved as blue">
 
-1. Download and extract the Windows package, then open **DT2-Sample-Editing-Builder.exe**.
-2. Select your official **Digitakt II OS 1.17 `.syx`** file.
-3. Choose a new output filename, click **Build Sample Editing Pack**, and wait for the success message.
-4. Back up your projects, Sounds and samples. Install the generated `.syx` using
-   Elektron Transfer and [Elektron's update instructions](https://support.elektron.se/support/solutions/articles/43000662890-how-to-update-your-device).
+*OLED captures from the emulator.*
 
-The builder creates a file; it does not connect to or update your instrument.
-Keep your official stock firmware for recovery. Once installed, start with
-[SampleLAB loading and editing](sample-editing/docs/HOW_TO.md#samplelab-load-edit-and-save)
-or [SmartSlice](sample-editing/docs/HOW_TO.md#smartslice).
+[Try QoL with the demo projects](qol/README.md) · [Track and pattern colors](qol/colors.md) · [Controls](qol/how-to.md)
 
-## See it in action
+## Choose a builder
 
-**SmartSlice — choose SMART and create slice points**
+Start with your own **Digitakt II OS 1.17** file from [Elektron](https://www.elektron.se/support-downloads/digitakt-ii). Back up your projects, Sounds and samples first. The offline builders create a file for Elektron Transfer. No Elektron firmware is included.
 
-![SmartSlice](sample-editing/media/reddit/01-smartslice.gif)
+| I want | Windows x64 | Mac |
+| --- | --- | --- |
+| Sample Editing Pack | [Windows ZIP](sample-editing/downloads/DT2-Sample-Editing-Pack-Windows-x64.zip?raw=1) · [Instructions](sample-editing/README.md#windows) | [Apple Silicon or Intel](sample-editing/macos/README.md) |
+| QoL alone or with Sample Editing | [QoL v1.0.0](https://github.com/karigardarsson/digitakt-ii-research/releases) · [Quick Start](qol/quick-start.md) | See the [release files](https://github.com/karigardarsson/digitakt-ii-research/releases) |
 
-**SampleLAB — chop a sample, select a region and trim it**
+The QoL builder also offers Sample Editing on its own. Both boxes start unchecked. The standalone Sample Editing app is unsigned. [Installation and recovery](sample-editing/README.md#install-and-start-editing)
 
-![SampleLAB chopping and trimming](sample-editing/media/reddit/02-samplelab-smartchop-edit.gif)
+## Synths and modulation
 
-**Universal Zoom — from overview to fine detail**
+[All-in-One v0.3.0](docs/ALL_IN_ONE_v0.3.0.md) is a separate Windows beta. It has [Plaits and four DX7 banks](docs/plaits.md), [Musical WAVE and Déjà Vu](docs/musical-wave.md) and One-Shot Zoom. Plaits can click on triggers. I haven’t tested this exact beta on hardware.
 
-![Universal Zoom](sample-editing/media/reddit/03-universal-zoom.gif)
+[Earlier Déjà Vu and Zoom builds](docs/musical-wave.md#earlier-editions) · [Source checkpoint](all-in-one/README.md) · [Recovery](docs/RECOVERY.md)
 
-**SampleLAB — load a sample from +Drive**
+## Credits and source
 
-![SampleLAB +Drive loading](sample-editing/media/reddit/04-samplelab-drive-load.gif)
+QoL and Sample Editing are my modifications of **[digikit by Em D](https://github.com/ElekLabs/digikit)**. [QoL sources and licenses](qol/PROVENANCE.md) · [Sample Editing source](sample-editing/source/) · [Sample Editing license](sample-editing/LICENSE) · [DigiKit NOTICE](sample-editing/NOTICE) · [Third-party notices](sample-editing/THIRD_PARTY_NOTICES.txt)
 
-## Help and credits
+The root MIT license does not replace the AGPL-3.0-or-later terms. See the individual releases for their corresponding source and notices. Unofficial project, unaffiliated with Elektron.
 
-- [HOW-TO: controls, shortcuts and saving](sample-editing/docs/HOW_TO.md)
-- [Windows package instructions](sample-editing/README.md)
-- [Technical notes, checksums and source](sample-editing/docs/TECHNICAL_NOTES.md)
-
-By **Kári / karigardarsson**, derived from
-**digikit by Em D - https://github.com/ElekLabs/digikit**.
-The pack uses its [AGPL-3.0-or-later license](sample-editing/LICENSE),
-[DigiKit NOTICE](sample-editing/NOTICE) and [third-party notices](sample-editing/THIRD_PARTY_NOTICES.txt).
-The repository's root MIT license does not replace those terms.
-This is an unofficial modification, not affiliated with Elektron.
+[Sample Editing discussion on Reddit](https://www.reddit.com/r/Elektron/comments/1xor9mi/digitakt_ii_sample_editing_pack_os_117/) · [QoL discussion on Reddit](https://www.reddit.com/r/Elektron/comments/1yc2b2b/)
 
 ## Older editions
 
@@ -85,7 +66,7 @@ downloads, instructions, credits and release history are preserved below.
 
 # Digitakt II All-in-One
 
-## v0.3.0 Community Beta — OS 1.17
+## v0.3.0 Community Beta - OS 1.17
 
 [Download the Windows builder, matching source and notices](https://github.com/karigardarsson/digitakt-ii-research/releases/tag/v0.3.0-beta) · [HOW TO: Plaits, Musical WAVE, Déjà Vu, Zoom/Pan](docs/DIGITAKT_II_ALL_IN_ONE_USER_GUIDE.md) · [Installation](docs/INSTALLATION.md) · [Recovery](docs/RECOVERY.md) · [Known issues](docs/ALL_IN_ONE_v0.3.0.md)
 
@@ -107,7 +88,7 @@ Zoom. Exact candidate hardware acceptance remains unverified. No firmware,
 unfinished CHIMERA/ARP implementation or personal machine paths are included.
 The downloadable v0.3.0 builder and release assets above remain unchanged.
 
-## Earlier Déjà Vu / Zoom editions — v0.1/v0.2 only
+## Earlier Déjà Vu / Zoom editions - v0.1/v0.2 only
 
 The older builder and output hashes below are **not** the v0.3.0 All-in-One. Use the links above for v0.3.0 (OS1.17 only).
 
@@ -144,7 +125,7 @@ The builder accepts these exact official stock files:
 - Recommended: `Digitakt_II_OS1.17.syx`, SHA-256 `26c22f6652625ac2cfd47f7ee970d388ed8b6427dae3563c0a6a2f2d334350d5`
 - Supported: `Digitakt_II_OS1.16.syx`, SHA-256 `278541e466edcd77d6b3e018a91fb90185932d3c7de224dd3e68294dddf3a9ec`
 
-1. Open [Elektron Support & Downloads — Digitakt II](https://www.elektron.se/support-downloads/digitakt-ii).
+1. Open [Elektron Support & Downloads - Digitakt II](https://www.elektron.se/support-downloads/digitakt-ii).
 2. Under **Updates**, download the official Digitakt II OS 1.17 distribution ZIP and extract `Digitakt_II_OS1.17.syx`.
 3. OS 1.16 remains supported when its exact official file is available.
 4. Before selecting either file, confirm its SHA-256 above. Modified and other-version files are rejected.
@@ -204,10 +185,10 @@ No official Elektron firmware, extracted firmware section, emulator snapshot, ge
 
 ## Credits & acknowledgements
 
-- [Mutable Instruments — Marbles](https://pichenettes.github.io/mutable-instruments-documentation/modules/marbles/) inspired the Déjà Vu random-loop concept. No Marbles code is included here.
-- [Bezronczek — Syntakt Firmware Workbench](https://github.com/Bezronczek/syntakt-firmware-workbench) provided the DV-F/DV-T behavioral reference. Its MIT-licensed implementation informed the behavior; Digitakt II uses its own native ColdFire implementation adapted to the Digitakt II LFO architecture.
-- [ElekLabs — digikit](https://github.com/ElekLabs/digikit) (AGPL-3.0) provided reverse-engineering and emulation infrastructure during research and development. For the earlier v0.1/v0.2 editions it is development tooling, not bundled in their Windows application. The v0.3 All-in-One builder DOES include DigiKit native tooling and source, with its AGPL/NOTICE obligations as described above.
-- [mischa85 — elektron-firmware-tool](https://github.com/mischa85/elektron-firmware-tool) provides the MIT-licensed firmware-container handling, compression, and repacking code used by the builder. Its pinned source and license notice are included under [`windows-builder/vendor/elektron-firmware-tool/`](windows-builder/vendor/elektron-firmware-tool/).
+- [Mutable Instruments - Marbles](https://pichenettes.github.io/mutable-instruments-documentation/modules/marbles/) inspired the Déjà Vu random-loop concept. No Marbles code is included here.
+- [Bezronczek - Syntakt Firmware Workbench](https://github.com/Bezronczek/syntakt-firmware-workbench) provided the DV-F/DV-T behavioral reference. Its MIT-licensed implementation informed the behavior; Digitakt II uses its own native ColdFire implementation adapted to the Digitakt II LFO architecture.
+- [ElekLabs - digikit](https://github.com/ElekLabs/digikit) (AGPL-3.0) provided reverse-engineering and emulation infrastructure during research and development. For the earlier v0.1/v0.2 editions it is development tooling, not bundled in their Windows application. The v0.3 All-in-One builder DOES include DigiKit native tooling and source, with its AGPL/NOTICE obligations as described above.
+- [mischa85 - elektron-firmware-tool](https://github.com/mischa85/elektron-firmware-tool) provides the MIT-licensed firmware-container handling, compression, and repacking code used by the builder. Its pinned source and license notice are included under [`windows-builder/vendor/elektron-firmware-tool/`](windows-builder/vendor/elektron-firmware-tool/).
 
 See [third-party notices](THIRD_PARTY_NOTICES.md) for the redistribution boundaries and attribution details. These acknowledgements do not imply collaboration, approval, or endorsement by any named project, author, or company.
 

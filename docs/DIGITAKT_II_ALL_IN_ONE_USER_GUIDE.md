@@ -1,4 +1,4 @@
-# Digitakt II All-in-One v0.3.0 — verified controls
+# Digitakt II All-in-One v0.3.0 - verified controls
 
 [Download v0.3.0](https://github.com/karigardarsson/digitakt-ii-research/releases/tag/v0.3.0-beta) · [Installation](INSTALLATION.md) · [Stock recovery](RECOVERY.md)
 
@@ -11,14 +11,14 @@ These instructions are **SOURCE-PROVEN**, cross-checked against the published co
 
 1. Select an audio track. Press **FUNC + SRC** to open machine selection, select **PLAITS**, and confirm with **YES**. Do not count arrow presses: the current menu position can differ.
 2. Open its SRC page. Play note trigs, or run a pattern containing note trigs.
-3. Turn **B — MODEL** to choose a model. **Trigger a new note after a MODEL change**: engine selection is latched at note-on.
+3. Turn **B - MODEL** to choose a model. **Trigger a new note after a MODEL change**: engine selection is latched at note-on.
 
 | Encoder | Control | Meaning |
 |---|---|---|
 | A | TUNE | Stock tuning control; track notes also determine pitch. |
 | B | MODEL | 25 positions, **0–24**; names are abbreviated inside the graphical box. |
 | C | HARM | 0–127, model-dependent; DX7 patch selection on DX7 models. |
-| D | — | Unused. There is no CHAR control in this release. |
+| D | - | Unused. There is no CHAR control in this release. |
 | E | TIMB | 0–127, model-dependent timbre control. |
 | F | MORPH | 0–127, model-dependent morph control. |
 | G | MIX | 0–127, crossfade from the engine's OUT to AUX; **not a universal dry/wet or volume control**. |
@@ -30,7 +30,7 @@ MODEL order:
 - **8–15:** SWARM, NOISE, DUST, STRING, RINGS, KICK, SNARE, HIHAT.
 - **16–24:** VCF-VA, PHASE-DIST, DX7-1, DX7-2, DX7-3, DX7-4, TERRAIN, STRING MACH, SQUARE.
 
-For DX7, select **MODEL 18–21** for banks **DX7-1–DX7-4**, then use **C — HARM** to select among that bank's 32 patches. HARM's number remains 0–127: it is **not** a patch number from 1–32. Follow the patch name in the lower label; the upper box shows the numeric value. TIMB controls DX7 brightness and MORPH scales envelope times. DX7 note-off/release support is implemented. MIX does not provide a separate DX7 patch-selection function; the engine supplies the same OUT/AUX signal.
+For DX7, select **MODEL 18–21** for banks **DX7-1–DX7-4**, then use **C - HARM** to select among that bank's 32 patches. HARM's number remains 0–127: it is **not** a patch number from 1–32. Follow the patch name in the lower label; the upper box shows the numeric value. TIMB controls DX7 brightness and MORPH scales envelope times. DX7 note-off/release support is implemented. MIX does not provide a separate DX7 patch-selection function; the engine supplies the same OUT/AUX signal.
 
 The normal parameter/p-lock storage path is retained. MODEL changes, including model locks, select the engine on a note-on. Do not interpret this as proof of exhaustive physical project save/reload or every lock/modulation combination. **Plaits-parameter availability in the stock LFO/MOD destination menu is UNVERIFIED for this guide**; no instruction here depends on choosing Plaits TIMBRE as an LFO destination.
 
@@ -56,7 +56,7 @@ Stock WAVE **0–6** remain **TRI, SINE, SQR, SAW, EXPO, RAMP, RAND**, with thei
 | 14 | LYDI | Lydian: **0, 2, 4, 6, 7, 9, 11**. |
 | 15 | OCTA | Octatonic: **0, 1, 3, 4, 6, 7, 9, 10**. |
 
-The numbers are **semitone-offset classes relative to TUNE 0**, repeated across octaves—not detected sample pitches or absolute note names. Current WAVE 9 displays **PMAJ**, not the older name DV-Q.
+The numbers are **semitone-offset classes relative to TUNE 0**, repeated across octaves, not detected sample pitches or absolute note names. Current WAVE 9 displays **PMAJ**, not the older name DV-Q.
 
 ### MODE means loop length on added waves
 

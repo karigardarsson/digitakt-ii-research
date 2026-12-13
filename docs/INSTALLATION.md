@@ -1,4 +1,4 @@
-# Installation — choose the correct edition
+# Installation - choose the correct edition
 
 ## All-in-One v0.3.0 Community Beta (OS 1.17 only)
 

@@ -1,4 +1,12 @@
-# Digitakt II All-in-One v0.3.0 — community beta
+# Digitakt II All-in-One v0.3.0 - community beta
+
+[Digitakt II](../README.md) · [Plaits and DX7](plaits.md) · [Musical WAVE and Déjà Vu](musical-wave.md)
+
+To hear the difference between two Plaits models, play a pattern and turn **B**. The next note picks up the new model. For the DX7 banks, stop at **18** and turn **C** to go through the patches.
+
+On a sample track, try sending an LFO to **SAMPLE TUNE**. Pick **HIRA** and bring up the depth to hear pitch steps from the Hirajoshi scale. When you get a sequence you like, set **SPH to 64** to keep the values in order.
+
+**Separate Windows beta for OS 1.17.** Plaits can click on triggers. I haven’t tested this exact build on hardware. Read the [recovery guide](RECOVERY.md) before installing.
 
 Unofficial OS1.17 modification: 25 optimized Plaits selections, four DX7 banks, Kári's rectangular UI2.1, Musical WAVE V4/Déjà Vu, One-Shot Zoom V11 and the original Elektron splash.
 

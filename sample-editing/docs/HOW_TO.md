@@ -1,4 +1,6 @@
-# Sample Editing Pack — HOW-TO
+# Sample Editing Pack - HOW-TO
+
+[Choose a tool](../README.md) · [SampleLAB](../samplelab.md) · [SmartSlice](../smartslice.md) · [Zoom](../zoom.md) · [CFADE](../cfade.md)
 
 Load, chop, trim and save samples, zoom into waveforms and smooth SLICE loops.
 This guide is for the Sample Editing Pack on **Digitakt II OS 1.17**.
@@ -15,7 +17,7 @@ This guide is for the Sample Editing Pack on **Digitakt II OS 1.17**.
 After recording, stop at the **TRIM** screen and **push encoder A** at **A:LAB**.
 The normal recording and SAVE controls remain available.
 
-![A:LAB on stopped recording TRIM](images/6x/samplelab-trim-entry.png)
+<img src="images/6x/samplelab-trim-entry.png" width="384" alt="A:LAB on stopped recording TRIM">
 
 To load a saved sample, use **B:LOAD** from idle RECORD or stopped TRIM.
 From inside SampleLAB, **push D** to open SOURCE, then:
@@ -24,12 +26,12 @@ From inside SampleLAB, **push D** to open SOURCE, then:
 2. Browse to your sample and press YES to load it.
 3. The sample opens as **WHOLE 01/01**, ready to edit.
 
-![SOURCE menu](images/6x/drive-source.png)
-![LOAD FROM +DRIVE selected](images/6x/drive-load-drive.png)
-![Choose a sample](images/6x/drive-file.png)
-![Loaded sample](images/6x/drive-loaded.png)
+<img src="images/6x/drive-source.png" width="384" alt="SOURCE menu">
+<img src="images/6x/drive-load-drive.png" width="384" alt="LOAD FROM +DRIVE selected">
+<img src="images/6x/drive-file.png" width="384" alt="Choose a sample">
+<img src="images/6x/drive-loaded.png" width="384" alt="Loaded sample">
 
-![Loading from +Drive demonstration](../media/reddit/04-samplelab-drive-load.gif)
+<img src="../media/reddit/04-samplelab-drive-load.gif" width="384" alt="Loading from +Drive demonstration">
 
 Loading a sample for editing does not automatically add it to the project pool.
 SOURCE also offers **RECORD (TRIM)** for working with a recording.
@@ -50,7 +52,7 @@ NO returns to Waveform without applying pending CHOP analysis.
 2. Check the underlined **YES** prompt to see what pressing YES will do.
 3. Press YES to apply pending analysis or execute the selected action.
 
-![SampleLAB Settings](images/6x/lab-settings.png)
+<img src="images/6x/lab-settings.png" width="384" alt="SampleLAB Settings">
 
 ### Using Info
 
@@ -58,7 +60,7 @@ NO returns to Waveform without applying pending CHOP analysis.
 2. Read the available encoder PUSH shortcuts and navigation instructions.
 3. Push H or press NO to return to Waveform.
 
-![SampleLAB Info](images/6x/info-chop.png)
+<img src="images/6x/info-chop.png" width="384" alt="SampleLAB Info">
 
 Info does not adjust values when you turn an encoder. During an operation,
 follow the on-screen **NO:CANCEL** or **NO:BACK** prompt.
@@ -69,7 +71,7 @@ follow the on-screen **NO:CANCEL** or **NO:BACK** prompt.
 |---|---|---|
 | A | Select a region | Fit the selected region on screen |
 | B | Waveform: move the region. Settings: adjust AUTO sensitivity or the COUNT/EVEN target | Settings: cycle AUTO → COUNT → EVEN |
-| C | Adjust FADE for exported copies | — |
+| C | Adjust FADE for exported copies | - |
 | D | Settings: choose CHOP or LOOP | Open SOURCE |
 | E | Adjust START | Hold while turning for single-frame precision |
 | F | Adjust END | Restore the previous marker layout; hold while turning for single-frame precision |
@@ -90,9 +92,9 @@ Settings. In Info, A, D, F and G PUSH shortcuts remain available.
    open Info, then push H again to return to the waveform.
 4. Turn A to choose a region and push A to fit it on screen.
 
-![Chopped sample](images/6x/lab-analyzed.png)
+<img src="images/6x/lab-analyzed.png" width="384" alt="Chopped sample">
 
-![SampleLAB chopping and trimming demonstration](../media/reddit/02-samplelab-smartchop-edit.gif)
+<img src="../media/reddit/02-samplelab-smartchop-edit.gif" width="384" alt="SampleLAB chopping and trimming demonstration">
 
 ### Trim, move and zoom
 
@@ -104,9 +106,9 @@ Settings. In Info, A, D, F and G PUSH shortcuts remain available.
 Zoom in for fine editing, or zoom out to travel further through the sample.
 Faster turns move further; hold E or F while turning for single-frame precision.
 
-![Fit the selected region](images/6x/lab-fit.png)
-![Adjust START](images/6x/lab-trim-start.png)
-![Adjust END](images/6x/lab-trim-end.png)
+<img src="images/6x/lab-fit.png" width="384" alt="Fit the selected region">
+<img src="images/6x/lab-trim-start.png" width="384" alt="Adjust START">
+<img src="images/6x/lab-trim-end.png" width="384" alt="Adjust END">
 
 ### Undo marker edits
 
@@ -115,7 +117,7 @@ undo. It can restore the whole-sample layout from before chopping; it does not
 undo exported files or pool assignments. The screen tells you when no marker
 backup is available.
 
-![Markers restored](images/6x/lab-undo.png)
+<img src="images/6x/lab-undo.png" width="384" alt="Markers restored">
 
 ### Work with a loop
 
@@ -126,8 +128,8 @@ backup is available.
    still controls zoom/pan.
 4. Turn C to apply up to **50 ms of edge FADE** to an exported copy if wanted.
 
-![LOOP Settings](images/6x/settings-loop.png)
-![LOOP Info shortcuts](images/6x/info-loop.png)
+<img src="images/6x/settings-loop.png" width="384" alt="LOOP Settings">
+<img src="images/6x/info-loop.png" width="384" alt="LOOP Info shortcuts">
 
 ### Audition, save and add to the pool
 
@@ -138,17 +140,17 @@ performing your chosen action.
 | Action | What it does |
 |---|---|
 | PLAY | Audition the selected region |
-| SAVE | Save the selected region as an edited copy |
+| SAVE | Save the selected region as an edited copy on the +Drive |
 | POOL | Export and assign the selected result to the project sample pool |
-| SAVE ALL | Export all regions as separate copies |
+| SAVE ALL | Export all regions as separate copies on the +Drive |
 | ALL POOL | Export all regions and assign them to the pool |
 
 In LOOP mode, H offers **PLAY, SAVE and POOL**.
 
-![SAVE selected](images/6x/save.png)
-![SAVED confirmation](images/6x/saved.png)
-![Pool assignment complete](images/6x/pool.png)
-![SAVE ALL selected](images/6x/save-all.png)
+<img src="images/6x/save.png" width="384" alt="SAVE selected">
+<img src="images/6x/saved.png" width="384" alt="SAVED confirmation">
+<img src="images/6x/pool.png" width="384" alt="Pool assignment complete">
+<img src="images/6x/save-all.png" width="384" alt="SAVE ALL selected">
 
 Wait for **SAVED**, **IN POOL** or the batch result. Your source file is preserved,
 and exported names avoid overwriting existing files. Save the project normally
@@ -167,20 +169,19 @@ separate from SampleLAB's CHOP tools.
 3. Turn **encoder E below 2 slices** until the **SLICES** field reads **SMART**.
 4. Press **YES** to create the slice points. Press NO to cancel.
 
-![SMART selected below 2 slices](images/6x/smartslice-03-smart.png)
+<img src="images/6x/smartslice-03-smart.png" width="384" alt="SMART selected below 2 slices">
 
 Numeric choices create a regular grid instead. These examples show 16 and 64:
 
-![16-slice grid](images/6x/smartslice-02-grid-16.png)
-![64-slice grid](images/6x/smartslice-04-grid-64.png)
+<img src="images/6x/smartslice-02-grid-16.png" width="384" alt="16-slice grid">
+<img src="images/6x/smartslice-04-grid-64.png" width="384" alt="64-slice grid">
 
-Choose **EDIT SLICE POINTS** to inspect or adjust the result. SMART does not
-automatically open that editor. The number and placement of points depend on
+To inspect or adjust the result, open the Digitakt’s stock **EDIT SLICE POINTS** separately. The example below shows that screen. The number and placement of points depend on
 the sample.
 
-![Slice points after SmartSlice](images/6x/smartslice-05-result-markers.png)
+<img src="../media/rockfill.png" width="384" alt="RockFill with 11 uneven slices in the Digitakt II slice editor">
 
-![SmartSlice demonstration](../media/reddit/01-smartslice.gif)
+*Emulator capture. SMART placed the markers. The computer supplied the waveform from the same recording for the Digitakt’s editor to draw.*
 
 ## Universal Zoom
 
@@ -193,10 +194,10 @@ On ordinary sample-machine SRC pages:
 On the **SLICE** machine, use **G** for these controls; C is used for CFADE.
 SampleLAB uses its own G zoom/pan control described above.
 
-![Waveform overview at 1×](images/6x/zoom-01-overview-1x.png)
-![Waveform detail at 64×](images/6x/zoom-02-detail-64x.png)
+<img src="images/6x/zoom-01-overview-1x.png" width="384" alt="Waveform overview at 1×">
+<img src="images/6x/zoom-02-detail-64x.png" width="384" alt="Waveform detail at 64×">
 
-![Universal Zoom demonstration](../media/reddit/03-universal-zoom.gif)
+<img src="../media/reddit/03-universal-zoom.gif" width="384" alt="Universal Zoom demonstration">
 
 ## CFADE
 
@@ -204,8 +205,8 @@ On the SLICE machine's SRC page, **turn C** to adjust playback loop-wrap
 blending from **OFF/0 to 127**. Increase it to smooth the wrap of a repeating
 slice, then listen and adjust to taste. G remains available for zoom.
 
-![CFADE off](images/6x/cfade-01-off.png)
-![CFADE at 30](images/6x/cfade-02-value-30.png)
+<img src="images/6x/cfade-01-off.png" width="384" alt="CFADE off">
+<img src="images/6x/cfade-02-value-30.png" width="384" alt="CFADE at 30">
 
 CFADE blends the wrap within a loop, not transitions between different slices.
 SampleLAB's **C:FADE** is separate: it sets an edge fade in milliseconds for

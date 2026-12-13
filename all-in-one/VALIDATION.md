@@ -1,4 +1,4 @@
-# Candidate/source validation — 2026-10-27
+# Candidate/source validation - 2026-10-27
 
 Candidate SHA-256:
 `bbc534fae45fd4044625edba07c12d4be8b24d8997ccab313e6af0dfccd43626`.

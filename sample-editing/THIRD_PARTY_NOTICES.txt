@@ -1,4 +1,4 @@
-THIRD-PARTY NOTICES — 2026-11-05
+THIRD-PARTY NOTICES - 2026-11-05
 
 Modified DigiKit-derived builder/linker and retained firmware components:
 AGPL-3.0-or-later with original attribution terms; LICENSE and NOTICE unchanged.
