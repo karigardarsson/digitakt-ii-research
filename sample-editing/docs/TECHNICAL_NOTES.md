@@ -5,7 +5,7 @@ This page keeps release identities and engineering context separate from those g
 
 ## Release identities and compatibility
 
-17 December 2026 · [Download checksums](../downloads/SHA256SUMS.txt) · [Build instructions](../BUILDING.md) · [Manifest](../PUBLIC_MANIFEST.json)
+17 December 2026 · [Download checksums](https://github.com/karigardarsson/digitakt-ii-research/releases/download/sample-editing-2026-12-17/SHA256SUMS.txt) · [Build instructions](../BUILDING.md) · [Manifest](../PUBLIC_MANIFEST.json)
 
 | File | SHA-256 |
 |---|---|

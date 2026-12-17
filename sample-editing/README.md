@@ -8,7 +8,7 @@ Choose any combination of the four tools. The builder remembers your last succes
 
 <img src="media/builder.png" width="700" alt="Builder with all four tools selected">
 
-[Download checksums](downloads/SHA256SUMS.txt) · [Build and test notes](docs/TECHNICAL_NOTES.md)
+[Download checksums](https://github.com/karigardarsson/digitakt-ii-research/releases/download/sample-editing-2026-12-17/SHA256SUMS.txt) · [Build and test notes](docs/TECHNICAL_NOTES.md)
 
 ## Separate hits or one break?
 
@@ -34,7 +34,7 @@ Choose any combination of the four tools. The builder remembers your last succes
 
 ## Windows
 
-**[Download the Windows package](https://github.com/karigardarsson/digitakt-ii-research/raw/refs/heads/main/sample-editing/downloads/DT2-Sample-Editing-Pack-Windows-x64.zip)** · **[HOW-TO and demonstrations](docs/HOW_TO.md)**
+**[Download the Windows package](https://github.com/karigardarsson/digitakt-ii-research/releases/download/sample-editing-2026-12-17/DT2-Sample-Editing-Pack-Windows-x64.zip)** · **[HOW-TO and demonstrations](docs/HOW_TO.md)**
 
 For macOS, see the **[Apple Silicon and Intel packages](macos/README.md)**.
 All 15 combinations passed the Windows build checks. Only the version with all four tools has been tested on my Digitakt II.

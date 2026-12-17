@@ -6,9 +6,9 @@ Choose the download for your Mac. Both versions let you choose any combination o
 
 ## Download
 
-- **[Apple Silicon / M-series Mac](../downloads/DT2-Sample-Editing-Pack-macOS-arm64.zip?raw=1)** - native arm64, tested on macOS 15.8.3.
-- **[Intel Mac](../downloads/DT2-Sample-Editing-Pack-macOS-x86_64.zip?raw=1)** - native x86_64, tested on macOS 15.8.3.
-- [Checksums](../downloads/SHA256SUMS.txt) · [Build/validation records](releases/) · [Successful CI run](https://github.com/karigardarsson/digitakt-ii-research/actions/runs/49948685518)
+- **[Apple Silicon / M-series Mac](https://github.com/karigardarsson/digitakt-ii-research/releases/download/sample-editing-2026-12-17/DT2-Sample-Editing-Pack-macOS-arm64.zip)** - native arm64, tested on macOS 15.8.3.
+- **[Intel Mac](https://github.com/karigardarsson/digitakt-ii-research/releases/download/sample-editing-2026-12-17/DT2-Sample-Editing-Pack-macOS-x86_64.zip)** - native x86_64, tested on macOS 15.8.3.
+- [Checksums](https://github.com/karigardarsson/digitakt-ii-research/releases/download/sample-editing-2026-12-17/SHA256SUMS.txt) · [Build/validation records](releases/) · [Successful CI run](https://github.com/karigardarsson/digitakt-ii-research/actions/runs/49948685518)
 
 Both apps require macOS 15 or later. The native builds passed GUI, resource and file safety tests on macOS 15.8.3. CI did not run the new Mac apps with an official OS file. See the [Windows results for all 15 combinations](../Windows-matrix.json).
 

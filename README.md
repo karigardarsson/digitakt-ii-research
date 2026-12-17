@@ -6,7 +6,7 @@
 
 Pick any combination of SmartSlice, SampleLAB, Universal Waveform Zoom and CFADE. If you just want waveform zoom, you can have just waveform zoom.
 
-**OS 1.17** · [Windows x64](sample-editing/downloads/DT2-Sample-Editing-Pack-Windows-x64.zip?raw=1) · [Apple Silicon](sample-editing/downloads/DT2-Sample-Editing-Pack-macOS-arm64.zip?raw=1) · [Intel Mac](sample-editing/downloads/DT2-Sample-Editing-Pack-macOS-x86_64.zip?raw=1) · [Instructions](sample-editing/README.md)
+**OS 1.17** · [Windows x64](https://github.com/karigardarsson/digitakt-ii-research/releases/download/sample-editing-2026-12-17/DT2-Sample-Editing-Pack-Windows-x64.zip) · [Apple Silicon](https://github.com/karigardarsson/digitakt-ii-research/releases/download/sample-editing-2026-12-17/DT2-Sample-Editing-Pack-macOS-arm64.zip) · [Intel Mac](https://github.com/karigardarsson/digitakt-ii-research/releases/download/sample-editing-2026-12-17/DT2-Sample-Editing-Pack-macOS-x86_64.zip) · [Instructions](sample-editing/README.md)
 
 A two-second drum fill, sliced on the Digitakt. **SmartSlice** found 11 hits. Turn the slice count down past 2 to get to **SMART**.
 
@@ -40,7 +40,7 @@ Start with your own **Digitakt II OS 1.17** file from [Elektron](https://www.ele
 
 | I want | Windows x64 | Mac |
 | --- | --- | --- |
-| Sample Editing Pack | [Windows ZIP](sample-editing/downloads/DT2-Sample-Editing-Pack-Windows-x64.zip?raw=1) · [Instructions](sample-editing/README.md#windows) | [Apple Silicon or Intel](sample-editing/macos/README.md) |
+| Sample Editing Pack | [Windows ZIP](https://github.com/karigardarsson/digitakt-ii-research/releases/download/sample-editing-2026-12-17/DT2-Sample-Editing-Pack-Windows-x64.zip) · [Instructions](sample-editing/README.md#windows) | [Apple Silicon or Intel](sample-editing/macos/README.md) |
 | QoL alone or with Sample Editing | [QoL v1.0.0](https://github.com/karigardarsson/digitakt-ii-research/releases) · [Quick Start](qol/quick-start.md) | See the [release files](https://github.com/karigardarsson/digitakt-ii-research/releases) |
 
 The QoL builder also offers Sample Editing on its own. Both boxes start unchecked. The standalone Sample Editing app is unsigned. [Installation and recovery](sample-editing/README.md#install-and-start-editing)
