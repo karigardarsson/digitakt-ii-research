@@ -1,3 +1,5 @@
+> Historical record of the earlier package. See the [current release checks](docs/TECHNICAL_NOTES.md).
+
 # Final Windows release package - 2026-11-05
 
 Kári confirms that H now feels good and hardware testing passes. This explicit

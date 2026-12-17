@@ -1,12 +1,12 @@
 {
   "status": "PASS",
-  "platform": "macOS-15.7.9-x86_64-i386-64bit",
+  "platform": "macOS-15.8.3-x86_64-i386-64bit",
   "architecture": "x86_64",
   "python": "3.12.10",
   "packaged_GUI": {
     "status": "PASS",
     "native_architecture": "x86_64",
-    "macOS": "15.7.9",
+    "macOS": "15.8.3",
     "frozen": true,
     "python": "3.12.10",
     "Tk": "8.6.16",
@@ -450,7 +450,7 @@
   "resource_tamper_rejected": true,
   "exact_stock_build": {
     "status": "NOT_TESTED",
-    "reason": "No official stock OS1.17 URL supplied; proprietary firmware is never uploaded as an artifact."
+    "reason": "No local stock OS 1.17 file supplied; proprietary firmware is never uploaded as an artifact."
   },
   "signature": "ad-hoc; no Developer ID or Apple notarization",
   "firmware_expected_sha256": "880d810f036bdc56a5aac0fb85d249366aa8678fbdd7435b1fd95a7ed4a1df06"

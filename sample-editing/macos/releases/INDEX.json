@@ -1,43 +1,47 @@
 {
-  "status": "MACOS_CANDIDATES",
-  "workflow_run": 42189170278,
-  "workflow_url": "https://github.com/karigardarsson/digitakt-ii-research/actions/runs/42189170278",
+  "status": "PACKAGED_AND_GUI_TESTED",
+  "workflow_run": 49948685518,
+  "workflow_url": "https://github.com/karigardarsson/digitakt-ii-research/actions/runs/49948685518",
   "builds": [
     {
       "status": "PACKAGED_AND_GUI_TESTED",
       "architecture": "arm64",
-      "tested_macOS": "15.8.2",
-      "source_commit": "5b5085ae47ed05d303998d1a6e9069542abcac83",
+      "tested_macOS": "15.8.3",
+      "source_commit": "347dd66025c67ba3c818515eef142bef286a6096",
       "python": "3.12.10",
       "archive": "DT2-Sample-Editing-Pack-macOS-arm64.zip",
-      "bytes": 11780220,
-      "sha256": "d45663fdf1d528a87cc28b15564779bcfd1311b494abe88ea0bae52ebfeb3501",
+      "bytes": 12255765,
+      "sha256": "b1de215a172e255e057eafef3e23ecec57e266105ef1d50fd6b315bed270ed2d",
       "exact_stock_build": {
         "status": "NOT_TESTED",
-        "reason": "No official stock OS1.17 URL supplied; proprietary firmware is never uploaded as an artifact."
+        "reason": "No local stock OS 1.17 file supplied; proprietary firmware is never uploaded as an artifact."
       },
       "firmware_sha256": "880d810f036bdc56a5aac0fb85d249366aa8678fbdd7435b1fd95a7ed4a1df06",
       "notarized": false,
       "minimum_macOS": "15.0",
-      "native_tool_sha256": "017888a31d7a108ba6b7597de812db9233c7ab2ca9e6fdc31c9351367bae5ee4"
+      "native_tool_sha256": "017888a31d7a108ba6b7597de812db9233c7ab2ca9e6fdc31c9351367bae5ee4",
+      "ci_archive_sha256": "371db0825efd09fd6977fa522ab921c94f597ad0f97446fcdb6a7861ee413df0",
+      "packaging_note": "Updated instructions, source comments and provenance outside app. All app contents and file modes identical to CI."
     },
     {
       "status": "PACKAGED_AND_GUI_TESTED",
       "architecture": "x86_64",
-      "tested_macOS": "15.7.9",
-      "source_commit": "5b5085ae47ed05d303998d1a6e9069542abcac83",
+      "tested_macOS": "15.8.3",
+      "source_commit": "347dd66025c67ba3c818515eef142bef286a6096",
       "python": "3.12.10",
       "archive": "DT2-Sample-Editing-Pack-macOS-x86_64.zip",
-      "bytes": 12477396,
-      "sha256": "6124cf2cd226ee67b195eb64f46e769929d492d2e24018e3f454e3ca9438be8d",
+      "bytes": 12951441,
+      "sha256": "45d28aa22619a81cb80864f7c25adc8c1556896f9c3191058f1ee93c2ac4d08e",
       "exact_stock_build": {
         "status": "NOT_TESTED",
-        "reason": "No official stock OS1.17 URL supplied; proprietary firmware is never uploaded as an artifact."
+        "reason": "No local stock OS 1.17 file supplied; proprietary firmware is never uploaded as an artifact."
       },
       "firmware_sha256": "880d810f036bdc56a5aac0fb85d249366aa8678fbdd7435b1fd95a7ed4a1df06",
       "notarized": false,
       "minimum_macOS": "15.0",
-      "native_tool_sha256": "23ca722104b87baacd4fb5263d3b47cb4ed347790476ef7bfe177a1624ef2997"
+      "native_tool_sha256": "23ca722104b87baacd4fb5263d3b47cb4ed347790476ef7bfe177a1624ef2997",
+      "ci_archive_sha256": "27786c57a3e33ba3fca610cc51fc4e8d8a67a76e92d558fab6bb002a2bb0f39d",
+      "packaging_note": "Updated instructions, source comments and provenance outside app. All app contents and file modes identical to CI."
     }
   ]
 }

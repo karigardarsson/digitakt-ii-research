@@ -1,6 +1,6 @@
 {
   "product": "Digitakt II Sample Editing Pack",
-  "date": "2026-11-05",
+  "date": "2026-12-17",
   "included": [
     "Universal Zoom",
     "SmartSlice",
@@ -10,8 +10,8 @@
   "firmware_sha256": "880d810f036bdc56a5aac0fb85d249366aa8678fbdd7435b1fd95a7ed4a1df06",
   "firmware_bytes": 1882144,
   "stock_sha256": "26c22f6652625ac2cfd47f7ee970d388ed8b6427dae3563c0a6a2f2d334350d5",
-  "Windows_builder_sha256": "593a3f6ca03c217601e660cc1693e6053d5cd42cbdd1663510572f1ec32f999c",
-  "hardware_status": "USER_HARDWARE_ACCEPTED",
+  "Windows_builder_sha256": "04d86f14c3d7f351ffd8f3b79490e50df4ba791c72ddaf2c7ca91a1d00186ebd",
+  "hardware_status": "USER_HARDWARE_ACCEPTED_FULL_SELECTION_ONLY",
   "acceptance_date": "2026-11-05",
   "proprietary_firmware_distributed": false,
   "restricted_compiler_distributed": false,
@@ -20,5 +20,12 @@
   "source": "source/builder-source",
   "build_instructions": "BUILDING.md",
   "screenshots_native": 36,
-  "GIFs": 4
+  "GIFs": 4,
+  "firmware_identity_scope": "All four selected",
+  "windows_matrix": "Windows-matrix.json",
+  "download_sha256": {
+    "DT2-Sample-Editing-Pack-macOS-arm64.zip": "b1de215a172e255e057eafef3e23ecec57e266105ef1d50fd6b315bed270ed2d",
+    "DT2-Sample-Editing-Pack-macOS-x86_64.zip": "45d28aa22619a81cb80864f7c25adc8c1556896f9c3191058f1ee93c2ac4d08e",
+    "DT2-Sample-Editing-Pack-Windows-x64.zip": "55e6dc1279c6662377d1c7f852e05097c3c72c33b9cd1d9c365cb7c5853eb417"
+  }
 }

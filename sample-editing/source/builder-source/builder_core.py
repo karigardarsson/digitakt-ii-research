@@ -1,4 +1,4 @@
-"""One fixed, stock-input Sample Editing Pack; derived from the DT2 Windows builder.
+"""Selectable, stock-input Sample Editing Pack; derived from the DT2 Windows builder.
 
 File operations only. No MIDI, USB, network, flashing, compiler or AIO dependency.
 """
@@ -58,7 +58,33 @@ def checked_resources() -> tuple[Path,dict]:
         raise BuildError('The bundled manifest cannot be read.') from exc
     return root,manifest
 
-def apply_pack(stock_main: bytes, root: Path, manifest: dict) -> bytes:
+FEATURES = ('smart','lab','zoom','cfade')
+OWNERS = {'loader':0, 'required attribution':0, 'SampleLAB':2, 'SmartSlice':1,
+          'Universal Zoom':4, 'Native SLICE CFADE initializer':8}
+# Lab jumps to background directly, SmartSlice reaches it through overflow.
+DEPENDENCIES = {'credits':0,'smart':1,'lab':2,'background':3,'overflow':1,'zoom':4,'cf-init':8}
+
+def selection_mask(features):
+    names = tuple(features)
+    if not names or len(set(names)) != len(names) or not set(names) <= set(FEATURES):
+        raise BuildError('Choose one or more distinct tools from the list.')
+    return sum(1 << FEATURES.index(name) for name in names)
+
+def selected_manifest(root, m, mask):
+    import copy
+    if mask == 15:
+        return m
+    chosen = copy.deepcopy(m)
+    recipe = json.loads((root/'assets/choices.json').read_text())[str(mask)]
+    chosen.update(recipe)
+    chosen['sections'][MAIN]['output_sha256'] = recipe['main_sha256']
+    if not mask & 8:
+        dsp = chosen['sections']['section_7_blob.bin']
+        dsp['output_sha256'] = dsp['stock_sha256']
+    return chosen
+
+def apply_pack(stock_main: bytes, root: Path, manifest: dict, features=FEATURES) -> bytes:
+    mask = selection_mask(features)
     m = manifest
     if (m['format'],m['device'],m['os'],m['stock_sha256'],m['output_sha256']) != (
             'dt2-sample-editing-cfade-1','Digitakt II','1.17',STOCK_SHA256,OUTPUT_SHA256):
@@ -80,7 +106,9 @@ def apply_pack(stock_main: bytes, root: Path, manifest: dict) -> bytes:
         if sha(stock_main[off:end]) != item['before_sha256']:
             raise BuildError('The stock firmware does not match a required patch site.')
         ranges.append((off,end))
-        result[off:end] = new
+        bit = OWNERS[item['owner']]
+        if not bit or bit & mask:
+            result[off:end] = new
     allocated = []
     if m['admitted_range'] != [0x47e8b000,0x47fe0000]:
         raise BuildError('The module allocation range is invalid.')
@@ -95,8 +123,12 @@ def apply_pack(stock_main: bytes, root: Path, manifest: dict) -> bytes:
         if not 0x47e8b000 <= lo < hi <= 0x47fe0000 or any(not(hi<=a or lo>=b) for a,b in allocated):
             raise BuildError('Custom modules exceed or overlap their reserved memory.')
         allocated.append((lo,hi))
+        bit = DEPENDENCIES[item['name']]
+        if bit and not bit & mask:
+            continue
         result += struct.pack('>III',n,lo,bss)+raw
     result += b'\xff'*4
+    m = selected_manifest(root,m,mask)
     if len(result) != m['main_bytes'] or sha(result) != m['main_sha256']:
         raise BuildError('The integrated MAIN does not match the validated Sample Editing + CFADE candidate.')
     return bytes(result)
@@ -157,7 +189,7 @@ def verify_sections(files: dict[str,Path], manifest: dict, kind: str):
         if sha256_file(path) != manifest['sections'][name][kind+'_sha256']:
             raise BuildError('A firmware section failed verification: '+name)
 
-def commit_output(candidate: Path,output: Path):
+def commit_output(candidate: Path,output: Path, expected=None):
     """Staged same-volume commit; refuse existing paths, including a late race."""
     temporary = None
     try:
@@ -168,7 +200,7 @@ def commit_output(candidate: Path,output: Path):
                 shutil.copyfileobj(src,handle,1<<20)
             handle.flush()
             os.fsync(handle.fileno())
-        if sha256_file(temporary) != OUTPUT_SHA256:
+        if sha256_file(temporary) != (expected or OUTPUT_SHA256):
             raise BuildError('The staged output failed its integrity check.')
         if os.name == 'nt':
             os.rename(temporary,output)  # Windows rename never replaces an existing destination.
@@ -182,7 +214,9 @@ def commit_output(candidate: Path,output: Path):
         if temporary is not None:
             temporary.unlink(missing_ok=True)
 
-def build_firmware(stock_path: str|Path, output_path: str|Path, progress=None) -> dict:
+def build_firmware(stock_path: str|Path, output_path: str|Path, progress=None, features=FEATURES) -> dict:
+    features = tuple(features)
+    mask = selection_mask(features)
     stock,output = Path(stock_path).resolve(),Path(output_path).resolve()
     tell = progress or (lambda message: None)
     try:
@@ -211,15 +245,18 @@ def build_firmware(stock_path: str|Path, output_path: str|Path, progress=None) -
             tell('Reading and verifying all six stock sections…')
             original = extract(tool,local_stock,work/'stock-sections')
             verify_sections(original,m,'stock')
-            integrated = apply_pack(original[MAIN].read_bytes(),root,m)
+            tell('Applying your selected tools…')
+            integrated = apply_pack(original[MAIN].read_bytes(),root,m,features)
+            m = selected_manifest(root,m,mask)
+            expected = m["output_sha256"]
             (work/'main.bin').write_bytes(integrated)
-            (work/'dsp.bin').write_bytes(apply_dsp(original['section_7_blob.bin'].read_bytes(),root))
-            tell('Integrating Universal Zoom + SmartSlice + SampleLAB + CFADE…')
+            (work/'dsp.bin').write_bytes(apply_dsp(original['section_7_blob.bin'].read_bytes(),root) if mask & 8 else original['section_7_blob.bin'].read_bytes())
+            tell('Creating the firmware file…')
             candidate = work/'candidate.syx'
             run_tool(tool,'-i',local_stock,'-c','3',work/'main.bin','-c','7',work/'dsp.bin','-l','0','-o',candidate)
-            if candidate.stat().st_size != m['output_bytes'] or sha256_file(candidate) != OUTPUT_SHA256:
-                raise BuildError('The output does not exactly match the validated CFADE firmware. No firmware was saved.')
-            tell('Verifying container integrity and every output section…')
+            if candidate.stat().st_size != m['output_bytes'] or sha256_file(candidate) != expected:
+                raise BuildError('The output does not exactly match the selected firmware recipe. No firmware was saved.')
+            tell('Checking the finished file and all six sections…')
             summary = run_tool(tool,'-i',candidate)
             if not all(t in summary for t in ('device    : Digitakt II (0x14)',
                     'version   : 1.17','container : ELE3','checksums : ok')):
@@ -230,10 +267,10 @@ def build_firmware(stock_path: str|Path, output_path: str|Path, progress=None) -
                 if original[name].read_bytes() != final[name].read_bytes():
                     raise BuildError('A stock section changed unexpectedly.')
             tell('Saving the verified firmware…')
-            commit_output(candidate,output)
-        return dict(status='PASS',path=str(output),sha256=OUTPUT_SHA256,
+            commit_output(candidate,output,expected)
+        return dict(status='PASS',path=str(output),sha256=expected,
                     bytes=m['output_bytes'],stock_sha256=STOCK_SHA256,
-                    main_sha256=m['main_sha256'],sections=6,modules=[v[0] for v in MODULES],
-                    validated_candidate_byte_exact=True,non_MAIN_non_DSP_exact_stock=True,hardware_tested=True)
+                    main_sha256=m['main_sha256'],sections=6,features=list(features),modules=[k for k,_ in MODULES if not DEPENDENCIES[k] or DEPENDENCIES[k]&mask],
+                    validated_candidate_byte_exact=True,non_MAIN_non_DSP_exact_stock=True,hardware_tested=mask==15)
     except OSError as exc:
         raise BuildError('A file could not be read or written. Check the selected folder and available space.') from exc

@@ -5,68 +5,21 @@ This page keeps release identities and engineering context separate from those g
 
 ## Release identities and compatibility
 
-The package requires the exact official Digitakt II OS 1.17 input. Other versions,
-corrupt inputs and already modified firmware are rejected.
+17 December 2026 · [Download checksums](../downloads/SHA256SUMS.txt) · [Build instructions](../BUILDING.md) · [Manifest](../PUBLIC_MANIFEST.json)
 
 | File | SHA-256 |
 |---|---|
-| Official stock OS 1.17 input | `26c22f6652625ac2cfd47f7ee970d388ed8b6427dae3563c0a6a2f2d334350d5` |
-| Generated Sample Editing firmware | `880d810f036bdc56a5aac0fb85d249366aa8678fbdd7435b1fd95a7ed4a1df06` |
-| Public Windows builder EXE | `593a3f6ca03c217601e660cc1693e6053d5cd42cbdd1663510572f1ec32f999c` |
-| Windows download ZIP | `79679bc9c0db61857eeb0b886d435451e9fd79cd187b38e2a0d59a04b3d5aa8a` |
+| Official Digitakt II OS 1.17 input | `26c22f6652625ac2cfd47f7ee970d388ed8b6427dae3563c0a6a2f2d334350d5` |
+| All four tools selected | `880d810f036bdc56a5aac0fb85d249366aa8678fbdd7435b1fd95a7ed4a1df06` |
+| Windows x64 builder | `04d86f14c3d7f351ffd8f3b79490e50df4ba791c72ddaf2c7ca91a1d00186ebd` |
 
-The builder's default output filename remains
-`DT2_OS117_SAMPLE_EDITING_RELEASE_CANDIDATE.syx`. The filename was retained;
-the exact firmware hash above was accepted by Kári on November 5, 2026.
-See the [acceptance record](../HARDWARE_ACCEPTANCE.md) and
-[public manifest](../PUBLIC_MANIFEST.json).
+All 15 non-empty selections passed the [Windows matrix](../Windows-matrix.json). The builder checks the choices.json digest before using the output hashes. Only the full selection reproduces the [hardware-tested firmware](../HARDWARE_ACCEPTANCE.md). Other combinations remain experimental.
 
-Windows 11 x64 is tested. Windows 10, ARM64, clean-VM behavior, other DPI settings,
-and signing/SmartScreen/antivirus acceptance are not newly qualified. The EXE is
-unsigned. These Windows limits are separate from the instrument's hardware acceptance.
+The Windows EXE is unsigned. [SHA256SUMS.txt](../SHA256SUMS.txt) lists files inside the Windows ZIP. Run the checks in the extracted folder.
 
 ### macOS builders
 
-Native Apple Silicon and Intel apps are available separately; see the
-[Mac guide](../macos/README.md), [CI run](https://github.com/karigardarsson/digitakt-ii-research/actions/runs/42189170278)
-and [platform validation reports](../macos/releases/). Automated app/GUI, native
-tool, dependencies, signatures, resource checks and file protection passed on
-macOS 15.8.2 arm64 and 15.7.9 x86_64. The apps include their Python/Tk runtime.
-
-A community tester ran the published Apple Silicon builder with stock OS 1.17
-and reported the expected output SHA-256 `880d810f036bdc56a5aac0fb85d249366aa8678fbdd7435b1fd95a7ed4a1df06`.
-The tester also reported the same hash from a local build. The macOS version
-for the manual runs is unrecorded. End-to-end stock-input evidence is for
-Apple Silicon.
-
-The apps are ad-hoc signed. Developer ID signing, notarization, general
-Gatekeeper behavior and older macOS versions are outside this test coverage.
-
-Mac builds compile the existing MIT container-tool source, generate a native
-resource seal in an isolated staging directory, and reuse the existing GUI/core
-and custom assets. Windows continues selecting the same sealed `.exe`.
-The only shared-core change is the platform-aware native-tool filename.
-
-| Mac ZIP | SHA-256 |
-|---|---|
-| Apple Silicon | `d45663fdf1d528a87cc28b15564779bcfd1311b494abe88ea0bae52ebfeb3501` |
-| Intel | `6124cf2cd226ee67b195eb64f46e769929d492d2e24018e3f454e3ca9438be8d` |
-
-## Download and repository documentation
-
-The [download checksum file](../downloads/SHA256SUMS.txt) identifies the unchanged
-Windows ZIP. Its internal `SHA256SUMS.txt` and `source/SOURCE-MANIFEST.json`
-describe the files shipped in that ZIP. The [repository copy of that package
-inventory](../SHA256SUMS.txt) retains the same release snapshot.
-
-Repository README/HOW-TO pages can receive editorial updates without rebuilding
-the ZIP. Their current text may therefore differ from the documentation hashes
-in the frozen package inventory. The earlier documentation-only cleanup changed no download,
-builder, firmware, screenshot, GIF or source asset.
-
-That inventory describes the frozen Windows package. Subsequent native Mac
-packaging has separate archives, generated seals and validation records; the
-Windows archive is not rebuilt to add Mac support.
+[Apple Silicon and Intel](../macos/README.md) passed native packaging and GUI tests on macOS 15.8.3. The apps are ad hoc signed and have no Apple notarization. [CI](https://github.com/karigardarsson/digitakt-ii-research/actions/runs/49948685518) ran without stock firmware. [Validation records](../macos/releases/).
 
 ## Encoder behavior and earlier regression context
 

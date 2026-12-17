@@ -4,6 +4,12 @@
 
 [Windows](#windows) · [Mac](macos/README.md) · [All controls](docs/HOW_TO.md)
 
+Choose any combination of the four tools. The builder remembers your last successful selection on this computer. Start with the original OS 1.17 file each time.
+
+<img src="media/builder.png" width="700" alt="Builder with all four tools selected">
+
+[Download checksums](downloads/SHA256SUMS.txt) · [Build and test notes](docs/TECHNICAL_NOTES.md)
+
 ## Separate hits or one break?
 
 [SampleLAB](samplelab.md) lets me take a recording apart. I can save just the snare to the **+Drive**, or add it to the **sample pool** so I can use it on a track straight away. I get the same choice for the whole kit.
@@ -31,14 +37,14 @@
 **[Download the Windows package](https://github.com/karigardarsson/digitakt-ii-research/raw/refs/heads/main/sample-editing/downloads/DT2-Sample-Editing-Pack-Windows-x64.zip)** · **[HOW-TO and demonstrations](docs/HOW_TO.md)**
 
 For macOS, see the **[Apple Silicon and Intel packages](macos/README.md)**.
-The Apple Silicon builder produced the expected SHA-256 in a community test with stock OS 1.17.
+All 15 combinations passed the Windows build checks. Only the version with all four tools has been tested on my Digitakt II.
 
 ### Create the firmware file
 
 1. Extract the ZIP to a writable folder on Windows x64.
 2. Open **DT2-Sample-Editing-Builder.exe**.
 3. Select your own official **Digitakt II OS 1.17 `.syx`** file.
-4. Choose a new output `.syx` filename and click **Build Sample Editing Pack**.
+4. Tick the tools you want, choose a new output `.syx` filename and click **Build firmware**.
 5. Wait for **Verified and saved**. Use the generated file for installation.
 
 The builder works offline. It needs no Python, compiler or administrator rights,
@@ -59,7 +65,7 @@ short demonstrations show the controls.
 ## Package contents
 
 - The Windows builder and its source.
-- The HOW-TO, screenshots and four GIF demonstrations.
+- Quick start.html and screenshots. The full HOW-TO and GIFs are linked above.
 - Licenses, credits and technical reference material.
 
 No Elektron firmware is included: you supply stock OS 1.17 yourself.

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<title>Digitakt II Modular+ — ice-blue D signal path and plus</title>
+<rect x="16" y="16" width="480" height="480" rx="104" fill="#1b222d" stroke="#465366" stroke-width="8"/>
+<path d="M150 150H238C316 150 336 190 336 250C336 312 304 350 238 350H150Z" transform="translate(0 10)" fill="none" stroke="#0d121b" stroke-width="62" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M150 150H238C316 150 336 190 336 250C336 312 304 350 238 350H150Z" fill="none" stroke="#8fd5ff" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M332 153H416M374 111V195" fill="none" stroke="#d2eafa" stroke-width="30" stroke-linecap="round"/>
+<g fill="#697889"><circle cx="146" cy="422" r="9"/><circle cx="190" cy="422" r="9"/></g>
+</svg>

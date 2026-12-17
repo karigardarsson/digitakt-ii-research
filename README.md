@@ -4,6 +4,10 @@
 
 ## [Sample Editing Pack](sample-editing/README.md)
 
+Pick any combination of SmartSlice, SampleLAB, Universal Waveform Zoom and CFADE. If you just want waveform zoom, you can have just waveform zoom.
+
+**OS 1.17** · [Windows x64](sample-editing/downloads/DT2-Sample-Editing-Pack-Windows-x64.zip?raw=1) · [Apple Silicon](sample-editing/downloads/DT2-Sample-Editing-Pack-macOS-arm64.zip?raw=1) · [Intel Mac](sample-editing/downloads/DT2-Sample-Editing-Pack-macOS-x86_64.zip?raw=1) · [Instructions](sample-editing/README.md)
+
 A two-second drum fill, sliced on the Digitakt. **SmartSlice** found 11 hits. Turn the slice count down past 2 to get to **SMART**.
 
 <img src="sample-editing/docs/images/6x/smartslice-03-smart.png" width="288" alt="SMART in Create Slice Grid"> <img src="sample-editing/media/rockfill.png" width="288" alt="RockFill with 11 uneven slices in the Digitakt II slice editor">

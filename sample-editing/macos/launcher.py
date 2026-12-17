@@ -8,15 +8,27 @@ def self_test(destination):
     assert sys.platform=='darwin' and getattr(sys,'frozen',False)
     resources,manifest=core.checked_resources()
     assert core.firmware_tool(resources).name=='elektron-firmware-tool'
-    root=gui.tk.Tk();root.withdraw();app=gui.Application(root)
-    root.geometry('760x560+20000+20000');root.deiconify();root.update()
-    box=root.winfo_children()[0];widgets=box.winfo_children()
-    assert app.log.get('1.0','end-1c').startswith('Ready. Select your stock OS 1.17')
-    assert app.log.cget('state')=='disabled' and app.log.winfo_height()>=40
-    labels=[str(w.cget('text')) for w in widgets if w.winfo_class()=='TLabel']
-    assert any('digikit by Em D - https://github.com/ElekLabs/digikit' in s for s in labels)
-    assert not any('Final hardware acceptance required' in s for s in labels)
-    for w in widgets:assert 0<=w.winfo_y() and w.winfo_y()+w.winfo_height()<=box.winfo_height()
+    import tempfile
+    with tempfile.TemporaryDirectory() as folder:
+        root=gui.tk.Tk()
+        root.withdraw()
+        app=gui.Application(root,Path(folder)/'selection.json')
+        root.geometry('+20000+20000')
+        root.deiconify()
+        root.update()
+        assert app.header_icon.width()==32
+        assert app.selected()==core.FEATURES and len(app.images)==4
+        assert app.status['text'].startswith('Choose')
+        assert app.log.cget('state')=='disabled' and app.log.winfo_height()>=25
+        assert 'digikit by Em D - https://github.com/ElekLabs/digikit' in app.footer.cget('text')
+        for card in app.cards.values():
+            for w in card.winfo_children():
+                assert w.winfo_y()+w.winfo_height()<=card.winfo_height()
+                assert w.winfo_width()>=w.winfo_reqwidth()
+        for check in app.checks:check.invoke()
+        assert not app.selected() and str(app.build_button['state'])=='disabled'
+        for check in app.checks:check.invoke()
+        assert app.selected()==core.FEATURES
     options={};original=gui.filedialog.asksaveasfilename
     try:
         gui.filedialog.asksaveasfilename=lambda **kw:options.update(kw) or ''

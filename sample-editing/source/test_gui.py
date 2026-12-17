@@ -1,35 +1,89 @@
-"""Focused native Tk layout/text/dialog checks; no firmware or device actions."""
+"""Tk layout, all 16 states, persistence and real asynchronous build."""
+import os,sys,tempfile,time
 from pathlib import Path
-import sys,json,tkinter as tk
-from tkinter import font
 from unittest.mock import patch
-H=Path(__file__).resolve().parent
-(H/'validation').mkdir(exist_ok=True)
-sys.path.insert(0,str(H/'builder-source'));import builder_gui as g
-def main():
- root=tk.Tk();root.withdraw();app=g.Application(root)
- root.geometry('760x560-30000-30000');root.deiconify();root.update()
- box=root.winfo_children()[0];widgets=box.winfo_children()
- intro=next(w for w in widgets if hasattr(w,'cget') and w.winfo_class()=='TLabel' and 'Supply your own' in str(w.cget('text')))
- assert font.Font(root=root,font=intro.cget('font')).cget('size')==10
- assert g.HARDWARE_ACCEPTED is True
- assert 'Final hardware acceptance required' not in intro.cget('text')
- assert app.log.get('1.0','end-1c')=='Ready. Select your stock OS 1.17 firmware to begin.\n'
- assert app.log.cget('state')=='disabled' and app.log.winfo_height()>=50
- bounds=[]
- for w in widgets:
-  y=w.winfo_y();height=w.winfo_height();assert y>=0 and y+height<=box.winfo_height(),(w,y,height,box.winfo_height())
-  bounds.append(dict(widget=w.winfo_class(),y=y,height=height))
- assert all(a['y']+a['height']<=b['y'] for a,b in zip(bounds,bounds[1:])),bounds
- footer=widgets[-1];assert 'digikit by Em D - https://github.com/ElekLabs/digikit' in footer.cget('text')
- with patch.object(g.filedialog,'asksaveasfilename',return_value='') as dialog:
-  app.choose_output();options=dialog.call_args.kwargs
-  assert options['defaultextension']=='.syx' and options['initialfile']==g.OUTPUT_NAME and g.OUTPUT_NAME.endswith('.syx')
- with patch.object(g.filedialog,'askopenfilename',return_value='C:/Samples/Stock.syx'):
-  app.choose_stock();assert Path(app.output.get()).name==g.OUTPUT_NAME
- g.HARDWARE_ACCEPTED=False;assert 'Final hardware acceptance required' in g.explanatory_text()
- g.HARDWARE_ACCEPTED=True;assert 'Final hardware acceptance required' not in g.explanatory_text()
- root.destroy()
- result=dict(status='PASS',native_Tk_geometry=[760,560],explanatory_font_points=10,ready_message=True,current_release_warning_absent=True,accepted_text_branch_removes_warning=True,acceptance_flag_remains_true=True,dialog_options=options,stock_selection_default=g.OUTPUT_NAME,layout_bounds=bounds,attribution_preserved=True,limitation='Programmatic native Tk widget/layout checks; final frozen GUI not manually inspected, DPI/Windows variants not newly qualified.')
- (H/'validation/gui-tests.json').write_text(json.dumps(result,indent=2)+'\n');print('PASS native Tk font/readiness/status/layout/dialog/attribution checks')
-if __name__=='__main__':main()
+sys.path.insert(0,os.environ.get('DT2_BUILDER_SOURCE',str(Path(__file__).parent/'builder-source')))
+import builder_gui as g
+
+def exercise(app):
+    root=app.root
+    root.update()
+    assert app.header_icon.width()==app.header_icon.height()==32
+    assert app.selected()==g.FEATURES
+    assert len(app.images)==4 and all(i.width() in (128,256) for i in app.images)
+    assert 'digikit by Em D - https://github.com/ElekLabs/digikit' in app.footer.cget('text')
+    assert app.status['text'].startswith('Choose') and app.log.cget('state')=='disabled'
+    for mask in range(16):
+        expected=tuple(k for i,k in enumerate(g.FEATURES) if mask>>i&1)
+        for k,check in zip(g.FEATURES,app.checks):
+            if (k in app.selected())!=(k in expected):check.invoke()
+        root.update()
+        assert app.selected()==expected
+        assert str(app.build_button['state'])==('normal' if mask else 'disabled')
+        for k in g.FEATURES:assert (g.TOOLS[k][0] in app.summary['text'])==(k in expected)
+    for card in app.cards.values():
+        assert card.winfo_width()>=card.winfo_reqwidth()
+        for w in card.winfo_children():
+            assert w.winfo_y()+w.winfo_height()<=card.winfo_height()
+    assert app.footer.winfo_rooty()+app.footer.winfo_height()<=root.winfo_rooty()+root.winfo_height()
+
+def wait(app):
+    stop=time.monotonic()+180
+    while app.busy:
+        assert time.monotonic()<stop
+        app.root.update()
+        time.sleep(.02)
+
+if __name__=='__main__':
+    with tempfile.TemporaryDirectory() as tmp:
+        t=Path(tmp)
+        prefs=t/'selection.json'
+        prefs.write_text('broken')
+        r=g.tk.Tk()
+        r.geometry('+20000+20000')
+        a=g.Application(r,prefs)
+        exercise(a)
+        with patch.object(g.filedialog,'asksaveasfilename',return_value='') as dialog:
+            a.choose_output()
+            assert dialog.call_args.kwargs['initialfile']==g.OUTPUT_NAME
+            assert dialog.call_args.kwargs['defaultextension']=='.syx'
+        with patch.object(g.filedialog,'askopenfilename',return_value=str(t/'stock.syx')):
+            a.choose_stock()
+            assert Path(a.output.get()).name==g.OUTPUT_NAME
+        a.checks[0].invoke()
+        a.stock.set(os.environ['DT2_TEST_STOCK'])
+        out=Path(a.output.get())
+        seen=[]
+        paint=a.paint
+        def observe():
+            seen.append((a.step,a.status['text']))
+            paint()
+        a.paint=observe
+        a.start()
+        assert a.busy and str(a.reveal['state'])=='disabled'
+        wait(a)
+        assert [i for i,msg in seen if msg.startswith('Step ')]==list(range(1,7)),seen
+        assert a.saved==out.resolve() and 'Firmware ready' in a.status['text']
+        assert str(a.saved) in a.log.get('1.0','end')
+        assert str(a.reveal['state'])=='normal'
+        with patch.object(g.subprocess,'Popen') as reveal:
+            a.reveal.invoke()
+            assert reveal.call_args.args[0][-1]==str(a.saved)
+        print(seen)
+        assert out.is_file() and g.previous(prefs)==('lab','zoom','cfade')
+        assert a.output.get()!=str(out)
+        a.checks[1].invoke()
+        a.stock.set(str(out))
+        a.start()
+        wait(a)
+        assert a.saved is None and 'Build stopped' in a.status['text']
+        assert str(a.reveal['state'])=='disabled' and a.step==0
+        assert 'Input rejected' in a.log.get('1.0','end')
+        assert g.previous(prefs)==('lab','zoom','cfade')
+        r.destroy()
+        r=g.tk.Tk()
+        r.withdraw()
+        a=g.Application(r,prefs)
+        assert a.selected()==('lab','zoom','cfade')
+        r.destroy()
+        print('PASS: 16 states, images, layout, attribution, dialogs, real asynchronous build, next filename, rejection and successful selection on reopen')

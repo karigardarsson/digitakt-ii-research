@@ -65,7 +65,7 @@ def verify(bundle,stage,reports,stock=None):
             try:core.checked_resources();raise AssertionError('native tamper allowed')
             except core.BuildError:pass
         finally:tool.write_bytes(original)
-        exact=dict(status='NOT_TESTED',reason='No official stock OS1.17 URL supplied; proprietary firmware is never uploaded as an artifact.')
+        exact=dict(status='NOT_TESTED',reason='No local stock OS 1.17 file supplied; proprietary firmware is never uploaded as an artifact.')
         if stock:
             stock=Path(stock);assert core.sha256_file(stock)==core.STOCK_SHA256
             output=tmp/'exact accepted output.syx';report=tmp/'exact.json'
@@ -75,6 +75,9 @@ def verify(bundle,stage,reports,stock=None):
             env_test=os.environ.copy();env_test['DT2_BUILDER_SOURCE']=str(stage);env_test['DT2_TEST_STOCK']=str(stock)
             tests=Path(__file__).resolve().parents[1]/'source/test_builder.py'
             run([sys.executable,tests],env_test)
+            run([sys.executable,tests.with_name('test_gui.py')],env_test)
+            run([sys.executable,tests.with_name('matrix.py'),exe,reports/'matrix.json'],env_test)
+            exact['verified_selections']=15
     result=dict(status='PASS',platform=platform.platform(),architecture=arch,python=platform.python_version(),
                 packaged_GUI=gui,native_tool_sha256=core.sha256_file(tool),system_only_PATH=True,
                 codesign_deep_verify=True,external_non_system_dependencies=False,dependencies=deps,

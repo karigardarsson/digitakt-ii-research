@@ -1,23 +1,11 @@
 """Build and qualify a native Mac app using existing preferred source and assets."""
 from pathlib import Path
-import argparse,hashlib,json,os,platform,shutil,subprocess,sys,urllib.request,zipfile,io
+import argparse,hashlib,json,os,platform,shutil,subprocess,sys
 HERE=Path(__file__).resolve().parent;PACK=HERE.parent
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 def run(*args,env=None):subprocess.run([str(a) for a in args],check=True,env=env)
-def official_stock(url,work):
-    if not url:return None
-    if not url.startswith('https://'):raise ValueError('Stock input URL must use HTTPS')
-    with urllib.request.urlopen(url,timeout=90) as r:raw=r.read(32*1024*1024+1)
-    if len(raw)>32*1024*1024:raise ValueError('Stock download exceeds limit')
-    expected='26c22f6652625ac2cfd47f7ee970d388ed8b6427dae3563c0a6a2f2d334350d5'
-    if raw.startswith(b'PK'):
-        with zipfile.ZipFile(io.BytesIO(raw)) as z:
-            candidates=[z.read(n) for n in z.namelist() if n.lower().endswith('.syx') and z.getinfo(n).file_size<8*1024*1024]
-        raw=next((b for b in candidates if hashlib.sha256(b).hexdigest()==expected),b'')
-    if hashlib.sha256(raw).hexdigest()!=expected:raise ValueError('Stock download is not exact official OS1.17')
-    p=work/'private-stock-input.syx';p.write_bytes(raw);return p
 def main():
-    a=argparse.ArgumentParser();a.add_argument('--output',type=Path,required=True);a.add_argument('--stock-url',default='');args=a.parse_args()
+    a=argparse.ArgumentParser();a.add_argument('--output',type=Path,required=True);a.add_argument('--stock',type=Path);args=a.parse_args()
     assert sys.platform=='darwin','Build this app on a real macOS host'
     arch=platform.machine();assert arch in ('arm64','x86_64');out=args.output.resolve();out.mkdir(parents=True,exist_ok=False)
     work=out/'work';work.mkdir();stage=work/'builder-source'
@@ -30,10 +18,14 @@ def main():
     from PyInstaller.utils.osx import sign_binary
     sign_binary(str(tool))
     hashes={p.relative_to(stage).as_posix():sha(p) for folder in ('assets','native') for p in sorted((stage/folder).rglob('*')) if p.is_file()}
+    import runpy
+    sealed=runpy.run_path(str(stage/'resource_seal.py'))['RESOURCE_HASHES']
+    def assets(d):return {k:v for k,v in d.items() if k.startswith('assets/')}
+    assert assets(sealed)==assets(hashes)
     (stage/'resource_seal.py').write_text('"""Generated native macOS resource seal."""\nRESOURCE_HASHES = '+repr(hashes)+'\n')
     shutil.copyfile(HERE/'launcher.py',stage/'launcher.py');env['DT2_MACOS_STAGE']=str(stage)
     run(sys.executable,'-m','PyInstaller','--noconfirm','--distpath',out/'dist','--workpath',work/'pyinstaller',HERE/'DT2-Sample-Editing-Mac.spec',env=env)
-    bundle=out/'dist/DT2 Sample Editing Builder.app';stock=official_stock(args.stock_url,work)
+    bundle=out/'dist/DT2 Sample Editing Builder.app';stock=args.stock.resolve() if args.stock else None
     from verify_macos import verify
     reports=out/'reports';result=verify(bundle,stage,reports,stock)
     product=work/('DT2-Sample-Editing-Pack-macOS-'+arch);product.mkdir()
@@ -41,7 +33,11 @@ def main():
     # Preferred source and notices accompany the app, never private test input/output.
     source=product/'source';source.mkdir();shutil.copytree(stage,source/'builder-source',ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
     shutil.copytree(HERE,product/'macos',ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
-    shutil.copyfile(PACK/'source/test_builder.py',source/'test_builder.py')
+    for script in (PACK/'source').glob('*.py'):shutil.copyfile(script,source/script.name)
+    for name in ('Quick start.html','CAPTURE_NOTES.md','SCREENSHOT_INDEX.json','BUILDING.md'):
+        shutil.copyfile(PACK/name,product/name)
+    if stock:
+        shutil.copyfile(reports/'matrix.json',product/'matrix.json')
     shutil.copytree(stage/'licenses',product/'licenses')
     for name in ('LICENSE','NOTICE','THIRD_PARTY_NOTICES.txt'):shutil.copyfile(stage/name,product/name)
     shutil.copyfile(HERE/'README.md',product/'README.md')
